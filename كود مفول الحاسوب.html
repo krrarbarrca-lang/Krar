@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.8.4.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;
+    &lt;meta name=&quot;mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+    &lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#182533&quot;&gt;
+    
+    &lt;title&gt;<span lang="hi-IN">جامعة واسط </span>- <span lang="hi-IN">أساسيات الحاسوب وتطبيقاته</span>&lt;/title&gt;
+    &lt;style&gt;
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&amp;display=swap');
+        
+        :root {
+            --bg-dark: #182533; --card-bg: #243642; --text-light: #ffffff; --text-muted: #a0aab2;
+            --cyan-border: #00a8cc; --timer-bg: #37474f; --timer-fill: #ffd700; --opt-border: #455a64;
+            --correct-color: #4caf50; --correct-bg: rgba(76, 175, 80, 0.15);
+            --wrong-color: #e53935; --wrong-bg: rgba(229, 57, 53, 0.15);
+            --skip-color: #9c27b0; --skip-bg: rgba(156, 39, 176, 0.15);
+            --combo-color: #ff9800; --primary: #2980b9;
+            --shadow: 0 4px 10px rgba(0,0,0,0.3);
+            --btn-gradient: linear-gradient(to left, var(--cyan-border), #3a7bd5);
+            --base-font-size: 16px; 
+        }
+
+        [data-theme=&quot;light&quot;] {
+            --bg-dark: #f4f6f9; --card-bg: #ffffff; --text-light: #2c3e50; --text-muted: #7f8c8d;
+            --cyan-border: #2980b9; --timer-bg: #ecf0f1; --timer-fill: #e67e22; --opt-border: #bdc3c7;
+            --correct-color: #27ae60; --correct-bg: rgba(39, 174, 96, 0.1);
+            --wrong-color: #c0392b; --wrong-bg: rgba(192, 57, 43, 0.1);
+            --combo-color: #d35400; --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --skip-color: #8e44ad; --skip-bg: rgba(142, 68, 173, 0.1);
+        }
+
+        /* --- <span lang="hi-IN">ثيم خيارات المطور </span>(<span lang="hi-IN">الهاكر</span>) --- */
+        [data-theme=&quot;hacker&quot;] {
+            --bg-dark: #000000; --card-bg: #0a0a0a; --text-light: #00ff00; --text-muted: #008800;
+            --cyan-border: #00ff00; --timer-bg: #003300; --timer-fill: #00ff00; --opt-border: #004400;
+            --primary: #005500; --btn-gradient: linear-gradient(to left, #003300, #006600);
+            --correct-color: #00ff00; --wrong-color: #ff0000;
+            --shadow: 0 4px 15px rgba(0, 255, 0, 0.2);
+            font-family: monospace, 'Tajawal';
+        }
+
+        /* --- <span lang="hi-IN">إشعار التنبيه المنبثق </span>(Toast) --- */
+        #devToast {
+            visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center;
+            border-radius: 20px; padding: 10px; position: fixed; z-index: 10000; left: 50%; bottom: 30px;
+            transform: translateX(-50%); font-size: 14px; opacity: 0; transition: opacity 0.3s; font-weight: bold;
+        }
+        #devToast.show { visibility: visible; opacity: 1; }
+
+        /* --- <span lang="hi-IN">كلمات القاموس السريع </span>--- */
+        .dict-word {
+            border-bottom: 2px dashed var(--timer-fill); color: var(--timer-fill); cursor: help; font-weight: bold; padding: 0 2px; transition: 0.2s;
+        }
+        .dict-word:hover { background: rgba(255,215,0,0.1); border-radius: 4px; }
+
+        /* --- <span lang="hi-IN">وضع توفير الطاقة </span>(<span lang="hi-IN">إلغاء الحركات</span>) --- */
+        .no-animations, .no-animations * { transition: none !important; animation: none !important; }
+
+        body {
+            background-color: var(--bg-dark); color: var(--text-light); font-size: var(--base-font-size);
+            font-family: 'Tajawal', sans-serif; margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; transition: background-color 0.3s, color 0.3s;
+        }
+
+        .confetti { position: fixed; width: 10px; height: 10px; z-index: 9999; top: -10px; animation: fall linear forwards; opacity: 0.9; border-radius: 2px; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1;} 100% { transform: translateY(110vh) rotate(720deg); opacity: 0;} }
+
+        #welcome-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; width: 100%; padding: 40px 20px; box-sizing: border-box; text-align: center; transition: 0.3s;}
+        .main-title { color: var(--cyan-border); font-size: 2.5em; margin-bottom: 10px; text-shadow: 0px 2px 5px rgba(0,0,0,0.2); font-weight: 800; cursor: pointer; user-select: none;}
+        .sub-title { color: var(--combo-color); font-size: 1.2em; margin-bottom: 20px; line-height: 1.6; font-weight: 700;}
+        
+        .name-input { width: 90%; max-width: 400px; padding: 15px; margin-bottom: 30px; background-color: var(--card-bg); color: var(--text-light); border: 2px solid var(--cyan-border); border-radius: 12px; font-family: inherit; font-size: 1.1em; outline: none; text-align: center; box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+        .name-input:focus { border-color: var(--timer-fill); }
+
+        .menu-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 700px; }
+        .menu-btn { width: 45%; background-color: var(--card-bg); color: var(--text-light); border: 2px solid var(--cyan-border); padding: 15px; font-size: 1.1em; border-radius: 15px; cursor: pointer; box-shadow: var(--shadow); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: bold; text-align: center;}
+        .menu-btn:hover, .menu-btn:active { background-color: var(--cyan-border); color: var(--bg-dark); transform: translateY(-3px); }
+        .menu-icon { font-size: 1.8em; }
+
+        #top-nav { display: none; background-color: var(--card-bg); padding: 10px; text-align: center; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; white-space: nowrap; overflow-x: auto; }
+        .nav-btn { background-color: transparent; color: var(--cyan-border); border: 1px solid var(--cyan-border); padding: 8px 10px; margin: 0 3px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.9em; font-weight: bold; transition: all 0.2s; }
+        .nav-btn.active-nav { background-color: var(--cyan-border); color: var(--card-bg); }
+        .nav-home { background-color: var(--wrong-color); color: white; border-color: var(--wrong-color); }
+        .nav-theme { background-color: var(--timer-fill); color: #fff; border-color: var(--timer-fill); font-size: 1.1em; padding: 6px 10px;}
+        #read-progress { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--timer-fill); width: 0%; transition: width 0.1s linear; }
+
+        .app-container { display: none; max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        .section-title { text-align: center; color: var(--combo-color); border-bottom: 2px dashed var(--opt-border); padding-bottom: 15px; margin-bottom: 25px; margin-top: 10px; font-weight: 800;}
+        .content-section { display: none; padding-bottom: 50px; }
+        .action-btn { width: 100%; background: var(--btn-gradient); color: white; border: none; padding: 15px; border-radius: 12px; font-family: inherit; font-size: 1.1em; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;}
+        .action-btn:active { transform: scale(0.98); }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .tts-btn { background: transparent; border: 1px solid var(--timer-fill); color: var(--timer-fill); border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; font-size: 1.2em; }
+        .tts-btn:hover { background: var(--timer-fill); color: #000; transform: scale(1.1); }
+
+        .summary-box { background-color: var(--card-bg); padding: 20px; border-radius: 12px; border-right: 5px solid var(--correct-color); margin-bottom: 20px; box-shadow: var(--shadow); transition: 0.3s;}
+        .summary-box h3 { color: var(--timer-fill); margin-top: 0; display: flex; align-items: center; justify-content: space-between;}
+        .summary-box ul { padding-right: 20px; }
+        .summary-box li { margin-bottom: 8px; line-height: 1.6;}
+        .quick-qa { background: rgba(0,0,0,0.05); padding: 10px; border-radius: 8px; margin-bottom: 10px; border-right: 3px solid var(--cyan-border); }
+        .quick-q { font-weight: bold; color: var(--cyan-border); margin-bottom: 5px; }
+        .quick-a { color: var(--text-muted); font-size: 0.95em; line-height: 1.5; }
+
+        .zoom-controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .zoom-btn { background: var(--card-bg); color: var(--cyan-border); border: 2px solid var(--cyan-border); padding: 8px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; font-family: inherit; font-size: 1.1em;}
+        .mindmap-wrapper { direction: rtl; background-color: var(--card-bg); padding: 20px 0; border-radius: 12px; overflow-x: auto; box-shadow: var(--shadow); border: 1px solid var(--opt-border); margin-bottom: 20px; text-align: center;}
+        .tree { direction: ltr; display: inline-flex; min-width: max-content; padding: 10px 40px 40px 40px; margin: 0 auto; transition: transform 0.3s ease; transform-origin: top center;}
+        .tree ul { padding-top: 20px; position: relative; display: flex; justify-content: center; margin: 0; padding-left: 0;}
+        .tree li { text-align: center; list-style-type: none; position: relative; padding: 20px 10px 0 10px; }
+        .tree li::before, .tree li::after { content: ''; position: absolute; top: 0; right: 50%; border-top: 2px solid var(--cyan-border); width: 50%; height: 20px; }
+        .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--cyan-border); }
+        .tree li:only-child::after, .tree li:only-child::before { display: none; }
+        .tree li:only-child { padding-top: 0; }
+        .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+        .tree li:last-child::before { border-right: 2px solid var(--cyan-border); border-radius: 0 5px 0 0; }
+        .tree li:first-child::after { border-radius: 5px 0 0 0; }
+        .tree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; border-left: 2px solid var(--cyan-border); width: 0; height: 20px; }
+        .tree li a { direction: rtl; border: 2px solid var(--cyan-border); padding: 15px; text-decoration: none; color: var(--text-light); font-size: 14px; display: inline-block; border-radius: 8px; background-color: var(--bg-dark); transition: all 0.3s ease; min-width: 130px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .tree li a:hover, .tree li a:hover+ul li a { background: rgba(0, 168, 204, 0.1); color: var(--timer-fill); border: 2px solid var(--timer-fill); transform: translateY(-3px); }
+        .node-title { font-weight: bold; color: var(--combo-color); display: block; margin-bottom: 8px; font-size: 16px; }
+
+        .dd-container { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .dd-zones { display: flex; gap: 15px; width: 100%; justify-content: center; }
+        .dd-zone { flex: 1; border: 2px dashed var(--cyan-border); border-radius: 12px; padding: 15px; min-height: 150px; background: rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 10px; align-items: center; transition: 0.3s; cursor: pointer;}
+        .dd-zone.active-zone { border-color: var(--timer-fill); background: rgba(255, 215, 0, 0.1); border-style: solid;}
+        .dd-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; padding: 20px; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--opt-border); min-height: 120px; }
+        .dd-item { background: var(--primary); color: white; padding: 12px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow); user-select: none; border: 2px solid transparent;}
+        .dd-item.selected { transform: scale(1.1); box-shadow: 0 0 15px var(--timer-fill); border: 2px solid var(--timer-fill); background: var(--btn-gradient); }
+        .dd-item.correct { background: var(--correct-color); border-color: var(--correct-color); color: white; pointer-events: none; }
+        .dd-item.wrong { background: var(--wrong-color); border-color: var(--wrong-color); color: white; animation: shake 0.4s; }
+        .dd-title { color: var(--timer-fill); font-weight: bold; margin-bottom: 10px; text-align: center; font-size: 1.1em;}
+
+        .cw-item { margin-bottom: 20px; background: rgba(0,0,0,0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--opt-border); box-shadow: var(--shadow);}
+        .cw-clue { font-weight: bold; color: var(--cyan-border); margin-bottom: 15px; font-size: 1.15em; line-height: 1.5;}
+        .cw-boxes { display: flex; direction: rtl; justify-content: flex-start; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;}
+        .cw-box { width: 40px; height: 40px; border: 2px solid var(--timer-fill); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4em; color: var(--text-light); background: var(--bg-dark); transition: 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);}
+        .cw-box.filled { background: var(--correct-color); border-color: var(--correct-color); color: white; transform: scale(1.05); }
+        .cw-input-area { margin-top: 15px; display: none; align-items: center; gap: 10px; }
+        .cw-input { flex: 1; padding: 12px; border-radius: 8px; border: 2px solid var(--cyan-border); background: var(--bg-dark); color: white; outline: none; text-align: center; font-family: inherit; font-size: 1.1em; transition: 0.3s;}
+        .cw-input:focus { border-color: var(--timer-fill); }
+        .cw-btn { background: var(--btn-gradient); border: none; color: white; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 1.1em;}
+
+        .game-header { text-align: center; margin-bottom: 15px; font-size: 1.2em; font-weight: bold; color: var(--cyan-border); }
+        .game-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+        .game-col { flex: 1; min-width: 45%; display: flex; flex-direction: column; gap: 10px; }
+        .match-btn { background: var(--card-bg); border: 2px solid var(--opt-border); color: var(--text-light); padding: 15px; border-radius: 10px; cursor: pointer; transition: 0.3s; text-align: center; font-weight: 700; box-shadow: var(--shadow);}
+        .match-btn.selected { background: var(--cyan-border); color: #fff; border-color: var(--cyan-border); transform: scale(1.05); }
+        .match-btn.matched { background: var(--correct-color); border-color: var(--correct-color); color: white; opacity: 0.6; cursor: not-allowed; }
+        .match-btn.wrong { background: var(--wrong-color); border-color: var(--wrong-color); color: white; animation: shake 0.4s; }
+
+        .fib-question { font-size: 1.4em; font-weight: bold; color: var(--text-light); margin-bottom: 25px; line-height: 1.8;}
+        .fib-input { width: 80%; padding: 15px; font-size: 1.2em; text-align: center; border: 2px solid var(--cyan-border); border-radius: 10px; background: var(--bg-dark); color: var(--text-light); outline: none; transition: 0.3s; margin-bottom: 20px;}
+        .fib-feedback { padding: 15px; border-radius: 10px; font-weight: bold; display: none; margin-bottom: 20px;}
+        .fib-correct { background: var(--correct-bg); color: var(--correct-color); border: 1px solid var(--correct-color); }
+        .fib-wrong { background: var(--wrong-bg); color: var(--wrong-color); border: 1px solid var(--wrong-color); }
+
+        #fc-app-container { display: block; width: 100%; max-width: 600px; text-align: center; margin: 0 auto; }
+        .fc-student-name { font-size: 1.2em; font-weight: 800; color: #fff; margin-bottom: 15px; background: var(--cyan-border); padding: 10px 20px; border-radius: 10px; display: inline-block; }
+        .fc-card-container { perspective: 1000px; margin: 0 auto 20px auto; width: 100%; height: 280px; cursor: pointer; position: relative;}
+        .fc-card { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; border-radius: 20px; box-shadow: var(--shadow); }
+        .fc-card.is-flipped { transform: rotateY(180deg); }
+        .fc-card-face { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; border-radius: 20px; border: 3px solid var(--cyan-border); }
+        .fc-card-front { background-color: var(--card-bg); color: var(--cyan-border); }
+        .fc-card-back { background-color: var(--card-bg); color: var(--correct-color); transform: rotateY(180deg); border-color: var(--correct-color);}
+        .fc-term { font-size: 1.8em; font-weight: 800; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);}
+        .fc-definition { font-size: 1.2em; line-height: 1.6; font-weight: 700; text-align: center;}
+        .fc-click-hint { position: absolute; bottom: 15px; font-size: 0.9em; color: var(--text-muted); font-weight: bold;}
+        .fc-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: var(--card-bg); padding: 15px 20px; border-radius: 15px; box-shadow: var(--shadow); border: 1px solid var(--opt-border);}
+        .fc-progress { font-weight: 800; font-size: 1.2em; color: var(--cyan-border); }
+        .fc-btn { background-color: var(--primary); color: white; border: none; padding: 12px 20px; font-size: 1.1em; font-family: inherit; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        #fc-end-screen { display: none; background: var(--card-bg); padding: 40px 20px; border-radius: 20px; box-shadow: var(--shadow); text-align: center; width: 100%; max-width: 500px; margin: 20px auto; border: 1px solid var(--opt-border);}
+        .fc-joke-text { font-size: 1.4em; color: var(--combo-color); font-weight: 800; margin: 25px 0; line-height: 1.6; }
+
+        .qa-box { margin-bottom: 15px; padding: 15px; background-color: var(--card-bg); border-radius: 12px; border: 1px solid var(--opt-border); box-shadow: var(--shadow);}
+        .question { font-weight: bold; color: var(--cyan-border); font-size: 1.05em; margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: space-between; }
+        .toggle-btn { background-color: var(--timer-bg); color: #ffffff; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; width: 100%; margin-top: 10px; }
+        .toggle-btn.active { background-color: var(--wrong-color); }
+        .answer { margin-top: 10px; color: var(--text-light); padding-top: 10px; border-top: 1px dashed var(--opt-border); white-space: pre-line; display: none; line-height: 1.7; font-size: 0.95em;}
+
+        .quiz-wrapper { display: flex; justify-content: center; align-items: center; width: 100%; }
+        .quiz-container { background-color: var(--card-bg); width: 100%; max-width: 600px; padding: 30px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); box-sizing: border-box; text-align: center; position: relative; margin: 0 auto; border: 1px solid var(--opt-border); }
+        .quiz-container input, .quiz-container select { width: 90%; padding: 12px; margin-bottom: 15px; background-color: var(--bg-dark); color: var(--text-light); border: 1px solid var(--cyan-border); border-radius: 10px; outline: none; text-align: center; font-family: inherit; font-size: 15px;}
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 14px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .diff-badge { padding: 4px 10px; border-radius: 8px; font-weight: bold; font-size: 12px; color: #fff; }
+        .diff-1 { background-color: #4caf50; } .diff-2 { background-color: #ff9800; } .diff-3 { background-color: #f44336; }
+        #comboText { color: var(--combo-color); font-weight: bold; display: none; font-size: 14px; }
+        #turnText { color: var(--cyan-border); font-weight: bold; font-size: 18px; margin-bottom: 15px; display: none; background: rgba(0,168,204,0.1); padding: 10px; border-radius: 10px; border: 1px solid var(--cyan-border);}
+        .lifelines { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 25px; }
+        .life-btn { flex: 1; background: transparent; color: var(--cyan-border); border: 2px solid var(--cyan-border); border-radius: 10px; padding: 8px 2px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .life-btn:disabled { opacity: 0.4; cursor: not-allowed; border-color: var(--text-muted); color: var(--text-muted); }
+        .timer-row { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        #timeText { font-size: 18px; font-weight: bold; width: 35px; color: var(--text-light);}
+        .progress-bar-container { flex: 1; background-color: var(--timer-bg); height: 10px; border-radius: 5px; overflow: hidden; direction: ltr; }
+        #progressFill { height: 100%; background-color: var(--timer-fill); width: 100%; transition: width 1s linear; }
+        .question-text { font-size: 19px; font-weight: 700; line-height: 1.5; margin-bottom: 20px; color: var(--text-light); display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+        .options-container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .opt-wrapper { background: rgba(255,255,255,0.05); border: 2px solid var(--opt-border); border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.2s; text-align: right; position: relative; margin-bottom: 10px;}
+        .opt-wrapper.disabled { pointer-events: none; opacity: 0.8; }
+        .opt-wrapper.correct { border-color: var(--correct-color); background-color: var(--correct-bg); }
+        .opt-wrapper.wrong { border-color: var(--wrong-color); background-color: var(--wrong-bg); }
+        .opt-wrapper.skipped { border-color: var(--skip-color); background-color: var(--skip-bg); }
+        .opt-text { font-family: inherit; font-size: 15px; color: var(--text-light); }
+        .audience-box { background-color: rgba(0,0,0,0.1); border: 1px solid var(--opt-border); border-radius: 12px; padding: 20px 15px; margin-bottom: 20px; display: none; }
+        .audience-title { color: var(--timer-fill); font-weight: bold; margin-bottom: 20px; font-size: 15px;}
+        .chart-container { display: flex; justify-content: space-around; align-items: flex-end; height: 120px; padding-top: 10px; }
+        .bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 22%; height: 100%; }
+        .bar-pct { font-size: 13px; color: var(--text-light); margin-bottom: 5px; font-weight: bold; }
+        .bar-fill { width: 75%; background-color: var(--timer-fill); border-radius: 4px 4px 0 0; transition: height 1s ease-out; height: 0%; }
+        .bar-label { margin-top: 8px; font-size: 15px; color: var(--text-muted); font-weight: bold; }
+        .smart-analytics-box { background: rgba(0, 168, 204, 0.1); border: 1px solid var(--cyan-border); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: right; }
+        .smart-stat { margin-bottom: 8px; font-size: 15px; color: var(--text-light); }
+        .smart-stat span { font-weight: bold; color: var(--timer-fill); }
+        .smart-msg { font-size: 14px; color: var(--text-muted); margin-top: 10px; font-style: italic; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 10px;}
+        .analytics-box { background: rgba(0,0,0,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: right; color: var(--text-light);}
+        .stat-bar { height: 8px; border-radius: 4px; margin-top: 5px; margin-bottom: 15px; background: var(--timer-bg); }
+        .stat-fill { height: 100%; border-radius: 4px; }
+        .mistake-item { background: rgba(0,0,0,0.1); border: 1px solid var(--opt-border); border-radius: 10px; padding: 15px; margin-bottom: 15px; text-align: right; }
+        .m-q { font-weight: bold; color: var(--cyan-border); margin-bottom: 10px; }
+        .m-wrong { color: var(--wrong-color); font-size: 14px; margin-bottom: 5px; }
+        .m-correct { color: var(--correct-color); font-size: 14px; margin-bottom: 10px; }
+        .m-exp { color: var(--text-muted); font-size: 13px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 5px; }
+        .funny-rank { background: rgba(255, 193, 7, 0.1); border: 1px solid #ffc107; color: #ffd54f; padding: 15px; border-radius: 10px; margin: 15px 0; font-size: 18px; font-weight: bold; line-height: 1.5; text-align: center; }
+        .player-score-box { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 10px; text-align: right; border: 1px solid var(--cyan-border); color: var(--text-light);}
+        
+        .hidden { display: none !important; }
+
+        @media print {
+            body { background-color: #ffffff; color: #000000; }
+            #top-nav, #welcome-screen, .toggle-btn, #flashcards, #game, #mindmap, #mcq, #fillblanks, #dragdrop, #crosswords, .tts-btn { display: none !important; }
+            #summary, #qa, .app-container { display: block !important; }
+            .section-title { color: #000; border-bottom: 2px solid #000; }
+            .qa-box, .summary-box { background-color: #fff; border: 1px solid #ccc; box-shadow: none; color: #000; page-break-inside: avoid; }
+            .question, .answer, .quick-q, .quick-a { color: #000; display: block !important;}
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;welcome-screen&quot;&gt;
+    &lt;h1 class=&quot;main-title&quot; onclick=&quot;triggerDevMode()&quot;&gt;<span lang="hi-IN">جامعة واسط</span>&lt;/h1&gt;
+    &lt;div class=&quot;sub-title&quot;&gt;<span lang="hi-IN">كلية الإدارة والاقتصاد</span>&lt;br&gt;<span lang="hi-IN">الفصل الأول</span>: <span lang="hi-IN">أساسيات الحاسوب وتطبيقاته المكتبية</span>&lt;/div&gt;
+    
+    &lt;input type=&quot;text&quot; id=&quot;globalStudentName&quot; class=&quot;name-input&quot; placeholder=&quot;<span lang="hi-IN">اكتب اسمك هنا يا بطل</span>...&quot; required&gt;
+
+    &lt;div class=&quot;menu-grid&quot;&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('summary')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;📝&lt;/span&gt; <span lang="hi-IN">الملخص والمفاهيم</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('mindmap')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🗺️&lt;/span&gt; <span lang="hi-IN">الخريطة الذهنية</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('dragdrop')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🔄&lt;/span&gt; <span lang="hi-IN">تصنيف المكونات</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('game')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🧩&lt;/span&gt; <span lang="hi-IN">لعبة التوصيل</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('crosswords')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🔠&lt;/span&gt; <span lang="hi-IN">المتقاطعة</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('flashcards')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🧠&lt;/span&gt; <span lang="hi-IN">البطاقات الذكية</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('fillblanks')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;⌨️&lt;/span&gt; <span lang="hi-IN">املأ الفراغات</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('qa')&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;📖&lt;/span&gt; <span lang="hi-IN">الأسئلة المقالية </span>(16)&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSection('mcq')&quot; style=&quot;background: var(--btn-gradient); border:none; color:white; width: 100%;&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🎯&lt;/span&gt; <span lang="hi-IN">الامتحان الشامل </span>MCQ (30 <span lang="hi-IN">سؤال</span>)&lt;/button&gt;
+        
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;openSettings()&quot; style=&quot;background: var(--opt-border); border-color: var(--opt-border); color: white; width: 45%;&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;⚙️&lt;/span&gt; <span lang="hi-IN">الإعدادات</span>&lt;/button&gt;
+        &lt;button class=&quot;menu-btn&quot; onclick=&quot;resetProgress()&quot; style=&quot;background: var(--wrong-color); border-color: var(--wrong-color); color: white; width: 45%;&quot;&gt;&lt;span class=&quot;menu-icon&quot;&gt;🗑️&lt;/span&gt; <span lang="hi-IN">مسح الذاكرة</span>&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;top-nav&quot;&gt;
+    &lt;button class=&quot;nav-btn nav-home&quot; onclick=&quot;goHome()&quot;&gt;🏠&lt;/button&gt;
+    &lt;button class=&quot;nav-btn nav-theme&quot; id=&quot;theme-icon&quot; onclick=&quot;toggleTheme()&quot;&gt;☀️&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; style=&quot;background:var(--opt-border); color:#fff;&quot; onclick=&quot;openSettings()&quot;&gt;⚙️&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-summary&quot; onclick=&quot;openSection('summary')&quot;&gt;📝 <span lang="hi-IN">ملخص</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-mindmap&quot; onclick=&quot;openSection('mindmap')&quot;&gt;🗺️ <span lang="hi-IN">خريطة</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-dragdrop&quot; onclick=&quot;openSection('dragdrop')&quot;&gt;🔄 <span lang="hi-IN">مكونات</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-game&quot; onclick=&quot;openSection('game')&quot;&gt;🧩 <span lang="hi-IN">توصيل</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-fillblanks&quot; onclick=&quot;openSection('fillblanks')&quot;&gt;⌨️ <span lang="hi-IN">فراغات</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-flashcards&quot; onclick=&quot;openSection('flashcards')&quot;&gt;🎴 <span lang="hi-IN">بطاقات</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-qa&quot; onclick=&quot;openSection('qa')&quot;&gt;📖 <span lang="hi-IN">مقالي</span>&lt;/button&gt;
+    &lt;button class=&quot;nav-btn&quot; id=&quot;nav-mcq&quot; onclick=&quot;openSection('mcq')&quot;&gt;🎯 <span lang="hi-IN">امتحان</span>&lt;/button&gt;
+    &lt;div id=&quot;read-progress&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;app-container&quot; id=&quot;main-content&quot;&gt;
+
+    &lt;div id=&quot;summary&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">الملخص الشامل الدقيق </span>(<span lang="hi-IN">حسب الكتاب</span>)&lt;/h2&gt;
+        &lt;p style=&quot;text-align:center; color:var(--text-muted); font-size:0.9em;&quot;&gt;💡 <span lang="hi-IN">تلميح</span>: <span lang="hi-IN">اضغط على الكلمات المظللة باللون </span>&lt;span style=&quot;color:var(--timer-fill);&quot;&gt;<span lang="hi-IN">الأصفر</span>&lt;/span&gt; <span lang="hi-IN">لمعرفة معناها ونطقها</span>.&lt;/p&gt;
+        
+        &lt;div class=&quot;summary-box&quot;&gt;
+            &lt;h3&gt;&lt;span&gt;⚡ <span lang="hi-IN">سؤال وجواب سريع </span>(<span lang="hi-IN">خلاصة</span>)&lt;/span&gt;&lt;/h3&gt;
+            &lt;div class=&quot;quick-qa&quot;&gt;&lt;div class=&quot;quick-q&quot;&gt;<span lang="hi-IN">س</span>: <span lang="hi-IN">ما هو </span>&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Computer')&quot;&gt;<span lang="hi-IN">الحاسوب</span>&lt;/span&gt;<span lang="hi-IN">؟</span>&lt;/div&gt;&lt;div class=&quot;quick-a&quot;&gt;<span lang="hi-IN">ج</span>: <span lang="hi-IN">كلمة مشتقة من يحسب، وهو جهاز لـ</span>&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Processing')&quot;&gt;<span lang="hi-IN">معالجة</span>&lt;/span&gt; <span lang="hi-IN">البيانات بسرعة ودقة للوصول للنتائج</span>.&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;quick-qa&quot;&gt;&lt;div class=&quot;quick-q&quot;&gt;<span lang="hi-IN">س</span>: <span lang="hi-IN">ما الفرق بين البيانات والمعلومات؟</span>&lt;/div&gt;&lt;div class=&quot;quick-a&quot;&gt;<span lang="hi-IN">ج</span>: &lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Data')&quot;&gt;<span lang="hi-IN">البيانات</span>&lt;/span&gt; <span lang="hi-IN">حقائق خام </span>(<span lang="hi-IN">حروف</span>/<span lang="hi-IN">أرقام</span>)<span lang="hi-IN">، و</span>&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Information')&quot;&gt;<span lang="hi-IN">المعلومات</span>&lt;/span&gt; <span lang="hi-IN">هي ناتج معالجة هذه البيانات</span>.&lt;/div&gt;&lt;/div&gt;
+            &lt;div class=&quot;quick-qa&quot;&gt;&lt;div class=&quot;quick-q&quot;&gt;<span lang="hi-IN">س</span>: <span lang="hi-IN">ما هي مكونات الحاسوب الأساسية؟</span>&lt;/div&gt;&lt;div class=&quot;quick-a&quot;&gt;<span lang="hi-IN">ج</span>: <span lang="hi-IN">كيان مادي </span>(Hardware) <span lang="hi-IN">وكيان برمجي </span>(Software).&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;summary-box&quot;&gt;
+            &lt;h3&gt;&lt;span&gt;📄 <span lang="hi-IN">مفاهيم أساسية </span>(<span lang="hi-IN">معالجة البيانات</span>)&lt;/span&gt;&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">البيانات </span>(Data):&lt;/strong&gt; <span lang="hi-IN">مجموعة حروف أو رموز أو أرقام تدخل للحاسوب</span>. <span lang="hi-IN">وتكون بصور</span>: <span lang="hi-IN">نصوص، صور، فيديو، صوت</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">المعالجة </span>(Processing):&lt;/strong&gt; <span lang="hi-IN">عملية تحويل البيانات من شكل إلى آخر حسب أوامر البرنامج</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">المعلومات </span>(Information):&lt;/strong&gt; <span lang="hi-IN">ناتج المعالجة، وتكون بصورة أوضح للاستفادة منها</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">التخزين والإخراج</span>:&lt;/strong&gt; <span lang="hi-IN">التخزين هو الاحتفاظ بالبيانات بالذاكرة، والإخراج هو إظهارها للمستخدم ورقياً أو بصرياً أو سمعياً</span>.&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;summary-box&quot;&gt;
+            &lt;h3&gt;&lt;span&gt;⚙️ <span lang="hi-IN">مكونات الحاسوب </span>(Components)&lt;/span&gt;&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Hardware')&quot;&gt;<span lang="hi-IN">الكيان المادي </span>(Hardware)&lt;/span&gt;:&lt;/strong&gt; <span lang="hi-IN">المكونات الصلبة، مثل</span>: <span lang="hi-IN">أجهزة الإدخال، الإخراج، وحدة المعالجة والتخزين</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Software')&quot;&gt;<span lang="hi-IN">الكيان البرمجي </span>(Software)&lt;/span&gt;:&lt;/strong&gt; <span lang="hi-IN">البرامج التي تتحكم بالعتاد، وتقسم إلى</span>: <span lang="hi-IN">نظم التشغيل </span>(<span lang="hi-IN">مثل ويندوز، ماك، </span>&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Linux')&quot;&gt;<span lang="hi-IN">لينكس</span>&lt;/span&gt;) <span lang="hi-IN">والبرامج التطبيقية </span>(<span lang="hi-IN">مثل الأوفيس والفوتوشوب</span>).&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;summary-box&quot;&gt;
+            &lt;h3&gt;&lt;span&gt;💻 <span lang="hi-IN">تصنيف الحواسيب حسب الحجم والأداء</span>&lt;/span&gt;&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Microcontroller')&quot;&gt;<span lang="hi-IN">المتحكم الدقيق</span>&lt;/span&gt; (Single Chip):&lt;/strong&gt; <span lang="hi-IN">أصغرها، مبني بقطعة واحدة، يستخدم للتحكم كالغسالات والسيارات</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">الحاسوب الصغير </span>(Microcomputer):&lt;/strong&gt; <span lang="hi-IN">كالحاسوب الشخصي </span>(PC) <span lang="hi-IN">والمحمول </span>(Laptop)<span lang="hi-IN">، للاستخدام المنزلي والمكتبي</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;<span lang="hi-IN">الحاسوب المتوسط </span>(Minicomputer):&lt;/strong&gt; <span lang="hi-IN">يخدم عشرات المستخدمين، يستخدم في نقاط البيع </span>(Cache Registers).&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Mainframe')&quot;&gt;<span lang="hi-IN">الحاسوب الكبير</span>&lt;/span&gt; (Mainframe):&lt;/strong&gt; <span lang="hi-IN">يشغل غرفة، يخدم المئات، ويستخدم بالجامعات ودوائر الدولة</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Supercomputer')&quot;&gt;<span lang="hi-IN">الحاسوب الفائق</span>&lt;/span&gt; (Supercomputer):&lt;/strong&gt; <span lang="hi-IN">الأكبر والأسرع والأغلى، يخدم الآلاف، للتنبؤ الجوي والتصميم الهندسي</span>.&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;summary-box&quot;&gt;
+            &lt;h3&gt;&lt;span&gt;📊 <span lang="hi-IN">تصنيف الحواسيب حسب البيانات المدخلة</span>&lt;/span&gt;&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Analog')&quot;&gt;<span lang="hi-IN">الحاسوب التناظري</span>&lt;/span&gt; (Analog):&lt;/strong&gt; <span lang="hi-IN">يعالج بيانات متغيرة باستمرار </span>(<span lang="hi-IN">كالحرارة والضغط</span>)<span lang="hi-IN">، دقيق جداً بالتصميم</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Digital')&quot;&gt;<span lang="hi-IN">الحاسوب الرقمي</span>&lt;/span&gt; (Digital):&lt;/strong&gt; <span lang="hi-IN">يستعمل بيانات متقطعة </span>(<span lang="hi-IN">أرقام</span>)<span lang="hi-IN">، ملائم للتطبيقات التجارية والعلمية وهو الشائع</span>.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('Hybrid')&quot;&gt;<span lang="hi-IN">الحاسوب المهجن</span>&lt;/span&gt; (Hybrid):&lt;/strong&gt; <span lang="hi-IN">يجمع بين سرعة التناظري وقدرة خزن الرقمي</span>.&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;mindmap&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">الخريطة الذهنية الشجرية 🗺️</span>&lt;/h2&gt;
+        &lt;div class=&quot;zoom-controls&quot;&gt;
+            &lt;button class=&quot;zoom-btn&quot; onclick=&quot;zoomTree(0.1)&quot;&gt;➕ <span lang="hi-IN">تكبير</span>&lt;/button&gt;
+            &lt;button class=&quot;zoom-btn&quot; onclick=&quot;zoomTree(-0.1)&quot;&gt;➖ <span lang="hi-IN">تصغير</span>&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p style=&quot;text-align: center; color: var(--text-muted); margin-bottom: 20px;&quot;&gt;<span lang="hi-IN">يمكنك التمرير يميناً ويساراً أو التكبير للتحكم بالشجرة</span>.&lt;/p&gt;
+        &lt;div class=&quot;mindmap-wrapper&quot; id=&quot;mindmapWrapper&quot;&gt;
+          &lt;div class=&quot;tree&quot; id=&quot;mindmapTree&quot; style=&quot;transform: scale(0.65);&quot;&gt;
+            &lt;ul&gt;
+              &lt;li&gt;
+                &lt;a href=&quot;javascript:void(0)&quot;&gt;
+                  &lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">أساسيات الحاسوب</span>&lt;/span&gt;
+                  <span lang="hi-IN">مفاهيم وتصنيفات</span>
+                &lt;/a&gt;
+                &lt;ul&gt;
+                  &lt;li&gt;
+                    &lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">مبدأ العمل</span>&lt;/span&gt;<span lang="hi-IN">بيانات ⬅️ معالجة ⬅️ معلومات</span>&lt;/a&gt;
+                  &lt;/li&gt;
+                  &lt;li&gt;
+                    &lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">المكونات</span>&lt;/span&gt;<span lang="hi-IN">مادي </span>(Hardware) <span lang="hi-IN">وبرمجي </span>(Software)&lt;/a&gt;
+                  &lt;/li&gt;
+                  &lt;li&gt;
+                    &lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">التصنيف حسب الحجم</span>&lt;/span&gt;5 <span lang="hi-IN">أنواع رئيسية</span>&lt;/a&gt;
+                    &lt;ul&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">القطعة الواحدة</span>&lt;/span&gt;<span lang="hi-IN">التحكم بالأجهزة</span>&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">الحاسوب الصغير</span>&lt;/span&gt;PC <span lang="hi-IN">و </span>Laptop&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">المتوسط والكبير</span>&lt;/span&gt;<span lang="hi-IN">للمؤسسات والشركات</span>&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">الفائق </span>Super&lt;/span&gt;<span lang="hi-IN">للمهام العملاقة</span>&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                  &lt;/li&gt;
+                  &lt;li&gt;
+                    &lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">التصنيف حسب البيانات</span>&lt;/span&gt;<span lang="hi-IN">طبيعة الإدخال</span>&lt;/a&gt;
+                    &lt;ul&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">التناظري</span>&lt;/span&gt;<span lang="hi-IN">بيانات مستمرة </span>(<span lang="hi-IN">حرارة</span>)&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">الرقمي</span>&lt;/span&gt;<span lang="hi-IN">بيانات متقطعة </span>(<span lang="hi-IN">أرقام</span>)&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href=&quot;javascript:void(0)&quot;&gt;&lt;span class=&quot;node-title&quot;&gt;<span lang="hi-IN">المهجن</span>&lt;/span&gt;<span lang="hi-IN">يجمع خصائص الاثنين</span>&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                  &lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;dragdrop&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">تصنيف مكونات الحاسوب 🔄</span>&lt;/h2&gt;
+        &lt;div class=&quot;dd-inst&quot;&gt;
+            &lt;strong&gt;<span lang="hi-IN">طريقة اللعب</span>:&lt;/strong&gt;&lt;br&gt;
+            <span lang="hi-IN">اضغط على المكون من الأسفل، ثم انقله للمربع المناسب </span>(<span lang="hi-IN">مادي أو برمجي</span>) <span lang="hi-IN">حسب الكتاب</span>.
+        &lt;/div&gt;
+        &lt;div class=&quot;dd-container&quot;&gt;
+            &lt;div class=&quot;dd-zones&quot;&gt;
+                &lt;div class=&quot;dd-zone&quot; id=&quot;zone-hw&quot; onclick=&quot;dropItem('hw')&quot;&gt;&lt;div class=&quot;dd-title&quot;&gt;<span lang="hi-IN">مكونات مادية </span>(Hardware) 🖥️&lt;/div&gt;&lt;/div&gt;
+                &lt;div class=&quot;dd-zone&quot; id=&quot;zone-sw&quot; onclick=&quot;dropItem('sw')&quot;&gt;&lt;div class=&quot;dd-title&quot;&gt;<span lang="hi-IN">مكونات برمجية </span>(Software) 💽&lt;/div&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;dd-pool&quot; id=&quot;dd-pool&quot;&gt;&lt;/div&gt;
+            &lt;button class=&quot;action-btn&quot; id=&quot;dd-check-btn&quot; onclick=&quot;checkDdAnswers()&quot;&gt;<span lang="hi-IN">تحقق من التصنيف ✔️</span>&lt;/button&gt;
+            &lt;button class=&quot;action-btn hidden&quot; id=&quot;dd-reset-btn&quot; style=&quot;background: var(--combo-color);&quot; onclick=&quot;startDdGame()&quot;&gt;<span lang="hi-IN">إعادة الترتيب 🔄</span>&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;crosswords&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">الكلمات المتقاطعة </span>(<span lang="hi-IN">الشبكة المخفية</span>) 🔠&lt;/h2&gt;
+        &lt;p style=&quot;text-align: center; color: var(--text-muted); margin-bottom: 20px;&quot;&gt;<span lang="hi-IN">اكتب المصطلح المناسب للتعريف </span>(<span lang="hi-IN">حسب الكتاب</span>).&lt;/p&gt;
+        &lt;div id=&quot;cw-container&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;cw-end-screen&quot; class=&quot;hidden&quot; style=&quot;text-align:center; padding:20px; background:rgba(76, 175, 80, 0.1); border:1px solid #4caf50; border-radius:12px; margin-top:20px;&quot;&gt;
+            &lt;h2 style=&quot;color:var(--correct-color);&quot;&gt;<span lang="hi-IN">كفو</span>! <span lang="hi-IN">ختمت الشبكة الحاسوبية كلها 🏆</span>&lt;/h2&gt;
+            &lt;button class=&quot;action-btn&quot; style=&quot;background:var(--combo-color); margin-top:15px;&quot; onclick=&quot;resetCW()&quot;&gt;<span lang="hi-IN">إعادة اللعب 🔄</span>&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;game&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">لعبة التوصيل الذكية 🧩</span>&lt;/h2&gt;
+        &lt;div class=&quot;game-header&quot; id=&quot;stageText&quot;&gt;<span lang="hi-IN">المرحلة </span>1&lt;/div&gt;
+        &lt;p style=&quot;text-align: center; color: var(--text-muted); margin-bottom: 20px;&quot;&gt;<span lang="hi-IN">اضغط على المصطلح، ثم اضغط على التعريف المناسب لتوصيلهم</span>.&lt;/p&gt;
+        &lt;div class=&quot;game-container&quot;&gt;
+            &lt;div class=&quot;game-col&quot; id=&quot;terms-col&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;game-col&quot; id=&quot;defs-col&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;fillblanks&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">لعبة اختبار الحفظ</span>: <span lang="hi-IN">املأ الفراغات ⌨️</span>&lt;/h2&gt;
+        &lt;div class=&quot;quiz-container&quot;&gt;
+            &lt;div class=&quot;quiz-header&quot;&gt;
+                &lt;span id=&quot;fibPointsText&quot; style=&quot;color:var(--timer-fill); font-weight:bold;&quot;&gt;<span lang="hi-IN">النقاط</span>: 0&lt;/span&gt;
+                &lt;span id=&quot;fibQCountText&quot;&gt;<span lang="hi-IN">س </span>1/10&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;fib-question&quot; id=&quot;fibQuestionText&quot;&gt;<span lang="hi-IN">جاري التحميل</span>...&lt;/div&gt;
+            &lt;input type=&quot;text&quot; id=&quot;fibInput&quot; class=&quot;fib-input&quot; placeholder=&quot;<span lang="hi-IN">اكتب الكلمة المفقودة هنا</span>...&quot; onkeypress=&quot;if(event.key === 'Enter') checkFibAnswer()&quot; autocomplete=&quot;off&quot;&gt;
+            &lt;button class=&quot;action-btn&quot; id=&quot;fibCheckBtn&quot; onclick=&quot;checkFibAnswer()&quot;&gt;<span lang="hi-IN">تحقق من الإجابة ✔️</span>&lt;/button&gt;
+            &lt;div id=&quot;fibFeedback&quot; class=&quot;fib-feedback&quot;&gt;&lt;/div&gt;
+            &lt;button class=&quot;action-btn hidden&quot; id=&quot;fibNextBtn&quot; onclick=&quot;nextFibQuestion()&quot; style=&quot;background: var(--timer-fill); color: #000;&quot;&gt;<span lang="hi-IN">السؤال التالي ➡️</span>&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;quiz-container hidden&quot; id=&quot;fibResultScreen&quot; style=&quot;margin-top:20px;&quot;&gt;
+            &lt;h2 id=&quot;fibEndTitle&quot; style=&quot;color: var(--cyan-border);&quot;&gt;&lt;/h2&gt;
+            &lt;div id=&quot;fibEndJoke&quot; style=&quot;font-size:1.2em; line-height:1.6; margin-bottom:20px; color:var(--text-light);&quot;&gt;&lt;/div&gt;
+            &lt;button class=&quot;action-btn&quot; onclick=&quot;startFibGame()&quot;&gt;<span lang="hi-IN">إعادة اللعب 🔄</span>&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;flashcards&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">البطاقات الشاملة 🎴</span>&lt;/h2&gt;
+        &lt;div id=&quot;fc-app-container&quot;&gt;
+            &lt;div class=&quot;fc-student-name&quot; id=&quot;fc-displayName&quot;&gt;&lt;/div&gt;
+            &lt;button class=&quot;action-btn&quot; style=&quot;background: var(--combo-color); margin-bottom: 20px;&quot; onclick=&quot;shuffleFlashcards()&quot;&gt;🔀 <span lang="hi-IN">خلط البطاقات عشوائياً</span>&lt;/button&gt;
+            &lt;div class=&quot;fc-card-container&quot; onclick=&quot;flipFlashcard()&quot;&gt;
+                &lt;div class=&quot;fc-card&quot; id=&quot;fc-card&quot;&gt;
+                    &lt;div class=&quot;fc-card-face fc-card-front&quot;&gt;
+                        &lt;button class=&quot;tts-btn&quot; style=&quot;position: absolute; top: 15px; left: 15px;&quot; onclick=&quot;speakText(document.getElementById('fc-term-text').innerText, event)&quot;&gt;🔊&lt;/button&gt;
+                        &lt;div class=&quot;fc-term&quot; id=&quot;fc-term-text&quot;&gt;&lt;/div&gt;
+                        &lt;div class=&quot;fc-click-hint&quot;&gt;<span lang="hi-IN">اضغط للقلب ↺</span>&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;fc-card-face fc-card-back&quot;&gt;
+                        &lt;button class=&quot;tts-btn&quot; style=&quot;position: absolute; top: 15px; left: 15px;&quot; onclick=&quot;speakText(document.getElementById('fc-definition-text').innerText, event)&quot;&gt;🔊&lt;/button&gt;
+                        &lt;div class=&quot;fc-definition&quot; id=&quot;fc-definition-text&quot;&gt;&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;fc-controls&quot;&gt;
+                &lt;button class=&quot;fc-btn&quot; onclick=&quot;prevFlashcard()&quot;&gt;<span lang="hi-IN">السابق</span>&lt;/button&gt;
+                &lt;div class=&quot;fc-progress&quot; id=&quot;fc-progress-text&quot;&gt;&lt;/div&gt;
+                &lt;button class=&quot;fc-btn&quot; onclick=&quot;nextFlashcard()&quot;&gt;<span lang="hi-IN">التالي</span>&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;fc-end-screen&quot;&gt;
+            &lt;h2 id=&quot;fc-end-title&quot; style=&quot;color: var(--correct-color);&quot;&gt;&lt;/h2&gt;
+            &lt;div class=&quot;fc-joke-text&quot; id=&quot;fc-final-joke&quot; style=&quot;color:var(--combo-color); margin-bottom:20px; font-size:1.2em; font-weight:bold;&quot;&gt;&lt;/div&gt;
+            &lt;button class=&quot;action-btn&quot; style=&quot;background: var(--combo-color);&quot; onclick=&quot;shuffleAndRestartFlashcards()&quot;&gt;<span lang="hi-IN">إعادة المراجعة عشوائياً 🔄</span>&lt;/button&gt;
+            &lt;button class=&quot;action-btn&quot; style=&quot;background: var(--timer-bg);&quot; onclick=&quot;goHome()&quot;&gt;<span lang="hi-IN">رجوع للرئيسية 🏠</span>&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;qa&quot; class=&quot;content-section&quot;&gt;
+        &lt;h2 class=&quot;section-title&quot;&gt;<span lang="hi-IN">بنك الأسئلة المقالية</span>&lt;/h2&gt;
+        &lt;div id=&quot;qa-container&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;mcq&quot; class=&quot;content-section&quot; style=&quot;padding:0; box-shadow:none; background:transparent;&quot;&gt;
+        &lt;div class=&quot;quiz-wrapper&quot;&gt;
+            &lt;div class=&quot;quiz-container&quot; id=&quot;quizStartScreen&quot;&gt;
+                &lt;div style=&quot;margin-bottom: 25px;&quot;&gt;
+                    &lt;h2 style=&quot;color: var(--cyan-border); margin-bottom: 5px;&quot;&gt;<span lang="hi-IN">الامتحان الشامل </span>MCQ&lt;/h2&gt;
+                    &lt;p style=&quot;color: var(--text-muted); margin-top: 0; font-size: 14px;&quot;&gt;<span lang="hi-IN">أساسيات الحاسوب وتطبيقاته </span>(30 <span lang="hi-IN">سؤال</span>)&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;input type=&quot;text&quot; id=&quot;p2Name&quot; placeholder=&quot;<span lang="hi-IN">الاسم </span>(<span lang="hi-IN">الطالب الثاني</span>) - <span lang="hi-IN">لطور </span>1v1...&quot; class=&quot;hidden&quot;&gt;
+                &lt;select id=&quot;gameMode&quot; onchange=&quot;toggleP2()&quot;&gt;
+                    &lt;option value=&quot;normal&quot;&gt;<span lang="hi-IN">طور عادي </span>(<span lang="hi-IN">طالب واحد</span>)&lt;/option&gt;
+                    &lt;option value=&quot;timeAttack&quot;&gt;<span lang="hi-IN">تحدي الوقت </span>(<span lang="hi-IN">ركض </span>60 <span lang="hi-IN">ثانية</span>)&lt;/option&gt;
+                    &lt;option value=&quot;1v1&quot;&gt;<span lang="hi-IN">تحدي الزملاء </span>(1 <span lang="hi-IN">ضد </span>1)&lt;/option&gt;
+                    &lt;option value=&quot;nightmare&quot;&gt;<span lang="hi-IN">طور الكابوس 💀 </span>(<span lang="hi-IN">موت مفاجئ </span>- 5 <span lang="hi-IN">ثواني</span>)&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;select id=&quot;qCount&quot;&gt;
+                    &lt;option value=&quot;all&quot;&gt;<span lang="hi-IN">كل الأسئلة المتاحة </span>(30 <span lang="hi-IN">سؤال</span>)&lt;/option&gt;
+                    &lt;option value=&quot;15&quot;&gt;<span lang="hi-IN">اختبار مكثف </span>(15 <span lang="hi-IN">سؤال</span>)&lt;/option&gt;
+                    &lt;option value=&quot;10&quot;&gt;<span lang="hi-IN">اختبار سريع </span>(10 <span lang="hi-IN">أسئلة</span>)&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;button class=&quot;action-btn&quot; onclick=&quot;startQuiz()&quot;&gt;<span lang="hi-IN">بدء الاختبار 🔥</span>&lt;/button&gt;
+            &lt;/div&gt;
+            
+            &lt;div class=&quot;quiz-container hidden&quot; id=&quot;quizActiveScreen&quot;&gt;
+                &lt;div id=&quot;turnText&quot;&gt;<span lang="hi-IN">دور الطالب</span>: &lt;span id=&quot;currentPlayerName&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+                &lt;div class=&quot;quiz-header&quot;&gt;
+                    &lt;span id=&quot;pointsText&quot;&gt;<span lang="hi-IN">النقاط</span>: 0&lt;/span&gt;
+                    &lt;span id=&quot;comboText&quot;&gt;🔥 x2&lt;/span&gt;
+                    &lt;span id=&quot;diffBadge&quot; class=&quot;diff-badge&quot;&gt;&lt;/span&gt;
+                    &lt;span id=&quot;qCountText&quot;&gt;<span lang="hi-IN">س </span>1/10&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;lifelines&quot;&gt;
+                    &lt;button class=&quot;life-btn&quot; id=&quot;btn5050&quot; onclick=&quot;use5050()&quot;&gt;💡 50:50&lt;/button&gt;
+                    &lt;button class=&quot;life-btn&quot; id=&quot;btnAudience&quot; onclick=&quot;askAudience()&quot;&gt;👥 <span lang="hi-IN">جمهور</span>&lt;/button&gt;
+                    &lt;button class=&quot;life-btn&quot; id=&quot;btnTime&quot; onclick=&quot;addTime()&quot;&gt;⏳ +15<span lang="hi-IN">ث</span>&lt;/button&gt;
+                    &lt;button class=&quot;life-btn&quot; id=&quot;btnSkip&quot; onclick=&quot;skipQuestion()&quot;&gt;⏭️ <span lang="hi-IN">تخطي</span>&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;timer-row&quot;&gt;
+                    &lt;span id=&quot;timeText&quot;&gt;30&lt;/span&gt;
+                    &lt;div class=&quot;progress-bar-container&quot;&gt;&lt;div id=&quot;progressFill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;question-text&quot;&gt;
+                    &lt;span id=&quot;quizQuestionText&quot;&gt;<span lang="hi-IN">جاري التحميل</span>...&lt;/span&gt;
+                    &lt;button class=&quot;tts-btn&quot; onclick=&quot;speakText(document.getElementById('quizQuestionText').innerText, event)&quot;&gt;🔊&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;options-container&quot; id=&quot;quizOptionsContainer&quot;&gt;&lt;/div&gt;
+                &lt;div class=&quot;audience-box&quot; id=&quot;audiencePollBox&quot;&gt;
+                    &lt;div class=&quot;audience-title&quot;&gt;📊 <span lang="hi-IN">تصويت الجمهور المحلي</span>&lt;/div&gt;
+                    &lt;div class=&quot;chart-container&quot; id=&quot;chartContainer&quot;&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;feedback-box&quot; id=&quot;quizFeedbackBox&quot; style=&quot;display:none; padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid; text-align:right;&quot;&gt;
+                    &lt;div style=&quot;font-weight: bold; color:#fff;&quot; id=&quot;quizFeedbackTitle&quot;&gt;&lt;/div&gt;
+                    &lt;div style=&quot;font-size: 14px; color:#ddd;&quot; id=&quot;quizFeedbackDesc&quot;&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;button class=&quot;action-btn hidden&quot; id=&quot;quizNextBtn&quot; onclick=&quot;nextQuestion()&quot;&gt;<span lang="hi-IN">التالي ➡️</span>&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;quiz-container hidden&quot; id=&quot;quizResultScreen&quot;&gt;
+                &lt;h1 style=&quot;color: var(--cyan-border); margin-bottom: 5px;&quot;&gt;<span lang="hi-IN">شهادة الإنجاز 📜</span>&lt;/h1&gt;
+                &lt;h2 id=&quot;winnerText&quot; style=&quot;color: #ffffff; margin-bottom: 15px;&quot;&gt;&lt;/h2&gt;
+                &lt;div id=&quot;scoreContainer&quot;&gt;&lt;/div&gt;
+                &lt;div id=&quot;funnyRankBox&quot; class=&quot;funny-rank&quot;&gt;&lt;/div&gt;
+                &lt;div class=&quot;smart-analytics-box&quot; id=&quot;smartAnalyticsBox&quot;&gt;
+                    &lt;h3 style=&quot;margin-top: 0; margin-bottom: 15px; color: #fff;&quot;&gt;<span lang="hi-IN">التحليل الذكي للوقت ⏱️</span>&lt;/h3&gt;
+                    &lt;div class=&quot;smart-stat&quot;&gt;<span lang="hi-IN">متوسط وقت الإجابة</span>: &lt;span id=&quot;avgTimeText&quot;&gt;0&lt;/span&gt; <span lang="hi-IN">ثانية</span>/<span lang="hi-IN">سؤال</span>&lt;/div&gt;
+                    &lt;div class=&quot;smart-stat&quot;&gt;<span lang="hi-IN">إجابات التشيير </span>(&lt; 3 <span lang="hi-IN">ثواني</span>): &lt;span id=&quot;fastAnsText&quot; style=&quot;color:var(--wrong-color);&quot;&gt;0&lt;/span&gt; <span lang="hi-IN">أسئلة</span>&lt;/div&gt;
+                    &lt;div class=&quot;smart-stat&quot;&gt;<span lang="hi-IN">صفنات دهر </span>(&gt; 15 <span lang="hi-IN">ثانية</span>): &lt;span id=&quot;slowAnsText&quot; style=&quot;color:#03a9f4;&quot;&gt;0&lt;/span&gt; <span lang="hi-IN">أسئلة</span>&lt;/div&gt;
+                    &lt;div class=&quot;smart-msg&quot; id=&quot;smartMsgText&quot;&gt;<span lang="hi-IN">جاري التحليل</span>...&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;analytics-box&quot; id=&quot;analyticsBox&quot;&gt;
+                    &lt;div&gt;<span lang="hi-IN">الإجابات الصحيحة</span>: &lt;span id=&quot;statCorrectText&quot;&gt;0&lt;/span&gt;&lt;/div&gt;
+                    &lt;div class=&quot;stat-bar&quot;&gt;&lt;div id=&quot;statCorrectFill&quot; class=&quot;stat-fill&quot; style=&quot;background: var(--correct-color); width: 0%;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+                    &lt;div&gt;<span lang="hi-IN">الإجابات الخاطئة </span>/ <span lang="hi-IN">المتخطاة</span>: &lt;span id=&quot;statWrongText&quot;&gt;0&lt;/span&gt;&lt;/div&gt;
+                    &lt;div class=&quot;stat-bar&quot;&gt;&lt;div id=&quot;statWrongFill&quot; class=&quot;stat-fill&quot; style=&quot;background: var(--wrong-color); width: 0%;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;button id=&quot;certBtn&quot; class=&quot;action-btn hidden&quot; style=&quot;background: #4caf50;&quot; onclick=&quot;downloadCertificate()&quot;&gt;📥 <span lang="hi-IN">تحميل شهادة الإنجاز الفخمة</span>&lt;/button&gt;
+                &lt;button class=&quot;action-btn&quot; style=&quot;background: #e91e63;&quot; onclick=&quot;showMistakes()&quot;&gt;<span lang="hi-IN">مراجعة الأخطاء 📝</span>&lt;/button&gt;
+                &lt;button class=&quot;action-btn&quot; onclick=&quot;resetQuizState()&quot;&gt;<span lang="hi-IN">اختبار جديد 🔄</span>&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;quiz-container hidden&quot; id=&quot;quizReviewScreen&quot;&gt;
+                &lt;h2 style=&quot;color: var(--wrong-color); margin-bottom: 20px;&quot;&gt;<span lang="hi-IN">سجل الأخطاء 🧐</span>&lt;/h2&gt;
+                &lt;div id=&quot;mistakesContainer&quot; style=&quot;max-height: 400px; overflow-y: auto; margin-bottom: 20px; padding-left: 10px;&quot;&gt;&lt;/div&gt;
+                &lt;button class=&quot;action-btn&quot; onclick=&quot;backToResults()&quot;&gt;<span lang="hi-IN">العودة للنتيجة 🔙</span>&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div id=&quot;settingsModal&quot; class=&quot;hidden&quot; style=&quot;position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10001; display:flex; justify-content:center; align-items:center;&quot;&gt;
+    &lt;div style=&quot;background:var(--card-bg); padding:20px; border-radius:15px; width:90%; max-width:400px; border:2px solid var(--cyan-border);&quot;&gt;
+        &lt;h3 style=&quot;color:var(--cyan-border); text-align:center; margin-top:0;&quot;&gt;⚙️ <span lang="hi-IN">إعدادات وتخصيص النظام</span>&lt;/h3&gt;
+        &lt;label style=&quot;display:block; margin-bottom:5px; font-weight:bold;&quot;&gt;<span lang="hi-IN">حجم الخط</span>:&lt;/label&gt;
+        &lt;input type=&quot;range&quot; id=&quot;fontSizeSlider&quot; min=&quot;14&quot; max=&quot;24&quot; value=&quot;16&quot; oninput=&quot;changeFontSize(this.value)&quot; style=&quot;width:100%; margin-bottom:15px;&quot;&gt;
+        &lt;label style=&quot;display:block; margin-bottom:5px; font-weight:bold;&quot;&gt;<span lang="hi-IN">اللون الأساسي للتطبيق</span>:&lt;/label&gt;
+        &lt;input type=&quot;color&quot; id=&quot;mainColorPicker&quot; value=&quot;#00a8cc&quot; onchange=&quot;changeMainColor(this.value)&quot; style=&quot;width:100%; height:45px; margin-bottom:20px; border:none; border-radius:8px; cursor:pointer;&quot;&gt;
+        &lt;label style=&quot;display:flex; align-items:center; gap:10px; margin-bottom:25px; font-weight:bold; cursor:pointer;&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;animToggle&quot; onchange=&quot;toggleAnimations(this.checked)&quot; style=&quot;width:20px; height:20px;&quot;&gt;
+            <span lang="hi-IN">وضع توفير الطاقة </span>(<span lang="hi-IN">إلغاء الحركات</span>)
+        &lt;/label&gt;
+        &lt;button class=&quot;action-btn&quot; onclick=&quot;closeSettings()&quot;&gt;<span lang="hi-IN">حفظ وإغلاق ✔️</span>&lt;/button&gt;
+        &lt;button class=&quot;action-btn&quot; style=&quot;background:transparent; border:1px solid var(--wrong-color); color:var(--wrong-color); margin-top:10px;&quot; onclick=&quot;resetToDefaults()&quot;&gt;<span lang="hi-IN">استعادة الافتراضي 🔄</span>&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;dictModal&quot; class=&quot;hidden&quot; style=&quot;position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:var(--card-bg); padding:20px; border-radius:15px; border:2px solid var(--timer-fill); z-index:10002; box-shadow: 0 0 25px rgba(0,0,0,0.7); width:85%; max-width:320px; text-align:center;&quot;&gt;
+    &lt;h2 id=&quot;dictTitle&quot; style=&quot;color:var(--timer-fill); margin-top:0; margin-bottom:10px;&quot;&gt;&lt;/h2&gt;
+    &lt;p id=&quot;dictDesc&quot; style=&quot;color:var(--text-light); line-height:1.6; font-size:1.1em; margin-bottom:20px;&quot;&gt;&lt;/p&gt;
+    &lt;div style=&quot;display:flex; gap:10px; justify-content:center;&quot;&gt;
+        &lt;button class=&quot;action-btn&quot; style=&quot;background:var(--combo-color); flex:1;&quot; onclick=&quot;speakText(document.getElementById('dictTitle').innerText + '. ' + document.getElementById('dictDesc').innerText, event)&quot;&gt;🔊 <span lang="hi-IN">استماع</span>&lt;/button&gt;
+        &lt;button class=&quot;action-btn&quot; style=&quot;background:var(--opt-border); flex:1;&quot; onclick=&quot;document.getElementById('dictModal').classList.add('hidden')&quot;&gt;<span lang="hi-IN">إغلاق ❌</span>&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;devToast&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+    // =====================================
+    // 0. <span lang="hi-IN">التهيئة، الأصوات، القارئ الصوتي، والأسماء</span>
+    // =====================================
+    const maleNames = [&quot;<span lang="hi-IN">علي</span>&quot;, &quot;<span lang="hi-IN">محمد</span>&quot;, &quot;<span lang="hi-IN">مشعل</span>&quot;, &quot;<span lang="hi-IN">عبدالكريم</span>&quot;, &quot;<span lang="hi-IN">مصطفى</span>&quot;, &quot;<span lang="hi-IN">حيدر</span>&quot;, &quot;<span lang="hi-IN">كرار</span>&quot;, &quot;<span lang="hi-IN">مقتدى</span>&quot;, &quot;<span lang="hi-IN">حسن</span>&quot;, &quot;<span lang="hi-IN">منتظر</span>&quot;, &quot;<span lang="hi-IN">سجاد</span>&quot;, &quot;<span lang="hi-IN">عبدالله</span>&quot;, &quot;<span lang="hi-IN">عباس</span>&quot;, &quot;<span lang="hi-IN">ليث</span>&quot;, &quot;<span lang="hi-IN">عماد</span>&quot;, &quot;<span lang="hi-IN">وسام</span>&quot;, &quot;<span lang="hi-IN">زين</span>&quot;, &quot;<span lang="hi-IN">عمر</span>&quot;, &quot;<span lang="hi-IN">حسين</span>&quot;, &quot;<span lang="hi-IN">احمد</span>&quot;];
+    const femaleNames = [&quot;<span lang="hi-IN">فاطمة</span>&quot;, &quot;<span lang="hi-IN">زينب</span>&quot;, &quot;<span lang="hi-IN">زهراء</span>&quot;, &quot;<span lang="hi-IN">ملاك</span>&quot;, &quot;<span lang="hi-IN">بتول</span>&quot;, &quot;<span lang="hi-IN">تبارك</span>&quot;, &quot;<span lang="hi-IN">نور</span>&quot;, &quot;<span lang="hi-IN">اسراء</span>&quot;, &quot;<span lang="hi-IN">صفاء</span>&quot;, &quot;<span lang="hi-IN">اسماء</span>&quot;, &quot;<span lang="hi-IN">تمارا</span>&quot;, &quot;<span lang="hi-IN">اسيل</span>&quot;, &quot;<span lang="hi-IN">روسم</span>&quot;, &quot;<span lang="hi-IN">غدير</span>&quot;, &quot;<span lang="hi-IN">رقيه</span>&quot;, &quot;<span lang="hi-IN">ساره</span>&quot;, &quot;<span lang="hi-IN">ايات</span>&quot;, &quot;<span lang="hi-IN">حنين</span>&quot;, &quot;<span lang="hi-IN">ام البنين</span>&quot;, &quot;<span lang="hi-IN">شهد</span>&quot;, &quot;<span lang="hi-IN">وضحه</span>&quot;, &quot;<span lang="hi-IN">بنين</span>&quot;, &quot;<span lang="hi-IN">بشرى</span>&quot;, &quot;<span lang="hi-IN">مريم</span>&quot;];
+    let studentGender = &quot;neutral&quot;;
+    let globalStudentName = &quot;&quot;;
+    let quizTimerInterval;
+    
+    window.onload = function() {
+        loadSettings();
+        loadProgress();
+        renderCW();
+        renderQA();
+    };
+
+    function speakText(text, event) {
+        if(event) event.stopPropagation();
+        if (!window.speechSynthesis) return alert('<span lang="hi-IN">عذراً، متصفحك ما يدعم القارئ الصوتي</span>!');
+        window.speechSynthesis.cancel();
+        let msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'ar-SA'; msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    }
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    function playSound(type) {
+        if(document.body.classList.contains('no-animations')) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        
+        if (type === 'click') { osc.type = 'square'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1); osc.start(); osc.stop(audioCtx.currentTime + 0.1); } 
+        else if (type === 'correct') { osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3); osc.start(); osc.stop(audioCtx.currentTime + 0.3); } 
+        else if (type === 'wrong') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, audioCtx.currentTime); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3); osc.start(); osc.stop(audioCtx.currentTime + 0.3); } 
+        else if (type === 'win') { osc.type = 'sine'; [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) =&gt; { osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.1); }); gain.gain.setValueAtTime(0.1, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6); osc.start(); osc.stop(audioCtx.currentTime + 0.6); }
+    }
+
+    function downloadCertificate() {
+        const canvas = document.createElement('canvas'); canvas.width = 800; canvas.height = 600; const ctx = canvas.getContext('2d'); ctx.direction = 'rtl';
+        ctx.fillStyle = '#182533'; ctx.fillRect(0,0,800,600);
+        ctx.strokeStyle = '#00a8cc'; ctx.lineWidth = 15; ctx.strokeRect(20,20,760,560);
+        ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 5; ctx.strokeRect(30,30,740,540);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffd700'; ctx.font = 'bold 45px Tajawal, Arial';
+        ctx.fillText(studentGender === &quot;female&quot; ? '<span lang="hi-IN">شهادة إنجاز </span>- <span lang="hi-IN">خبيرة حاسوب 🏆</span>' : '<span lang="hi-IN">شهادة إنجاز </span>- <span lang="hi-IN">خبير حاسوب 🏆</span>', 400, 120);
+        ctx.fillStyle = '#ffffff'; ctx.font = '30px Tajawal, Arial';
+        ctx.fillText(studentGender === &quot;female&quot; ? '<span lang="hi-IN">يُمنح هذا التقدير بكل فخر إلى الطالبة المميزة</span>:' : '<span lang="hi-IN">يُمنح هذا التقدير بكل فخر إلى الطالب المميز</span>:', 400, 220);
+        ctx.fillStyle = '#00a8cc'; ctx.font = 'bold 55px Tajawal, Arial';
+        ctx.fillText(globalStudentName, 400, 310);
+        let perc = parseFloat(((quizStats[1].correct / activeQuizQuestions.length) * 100).toFixed(1));
+        ctx.fillStyle = '#ffffff'; ctx.font = '28px Tajawal, Arial';
+        ctx.fillText(studentGender === &quot;female&quot; ? '<span lang="hi-IN">لاجتيازها الامتحان الشامل بنسبة إبداع</span>: ' + perc + '%' : '<span lang="hi-IN">لاجتيازه الامتحان الشامل بنسبة إبداع</span>: ' + perc + '%', 400, 410);
+        ctx.fillStyle = '#a0aab2'; ctx.font = '24px Tajawal, Arial';
+        ctx.fillText('<span lang="hi-IN">المادة</span>: <span lang="hi-IN">أساسيات الحاسوب وتطبيقاته</span>', 400, 480);
+        ctx.fillText('<span lang="hi-IN">جامعة واسط</span>', 400, 520);
+        const link = document.createElement('a'); link.download = `<span lang="hi-IN">شهادة</span>_${globalStudentName}_<span lang="hi-IN">حاسوب</span>.png`; link.href = canvas.toDataURL('image/png'); link.click();
+    }
+
+    // =====================================
+    // <span lang="hi-IN">التخصيص والإعدادات</span>
+    // =====================================
+    function openSettings() { playSound('click'); document.getElementById('settingsModal').classList.remove('hidden'); }
+    function closeSettings() { playSound('click'); document.getElementById('settingsModal').classList.add('hidden'); saveSettings(); }
+    function changeFontSize(val) { document.documentElement.style.setProperty('--base-font-size', val + 'px'); }
+    function changeMainColor(val) { document.documentElement.style.setProperty('--cyan-border', val); document.documentElement.style.setProperty('--btn-gradient', `linear-gradient(to left, ${val}, #3a7bd5)`); }
+    function toggleAnimations(isPowerSave) { if(isPowerSave) document.body.classList.add('no-animations'); else document.body.classList.remove('no-animations'); }
+    function saveSettings() { let s = { fontSize: document.getElementById('fontSizeSlider').value, mainColor: document.getElementById('mainColorPicker').value, powerSave: document.getElementById('animToggle').checked }; localStorage.setItem('sysSettings', JSON.stringify(s)); showToast(&quot;<span lang="hi-IN">تم حفظ إعدادات النظام 💾</span>&quot;); }
+    function loadSettings() { let s = localStorage.getItem('sysSettings'); if(s) { s = JSON.parse(s); document.getElementById('fontSizeSlider').value = s.fontSize; changeFontSize(s.fontSize); document.getElementById('mainColorPicker').value = s.mainColor; changeMainColor(s.mainColor); document.getElementById('animToggle').checked = s.powerSave; toggleAnimations(s.powerSave); } }
+    function resetToDefaults() { document.getElementById('fontSizeSlider').value = 16; changeFontSize(16); document.getElementById('mainColorPicker').value = '#00a8cc'; changeMainColor('#00a8cc'); document.getElementById('animToggle').checked = false; toggleAnimations(false); localStorage.removeItem('sysSettings'); showToast(&quot;<span lang="hi-IN">تمت استعادة الافتراضيات 🔄</span>&quot;); }
+
+    // =====================================
+    // <span lang="hi-IN">نظام الحفظ والفرمتة والهاكر والقاموس</span>
+    // =====================================
+    function saveProgress() { if(!globalStudentName) return; let data = { name: globalStudentName, gender: studentGender }; localStorage.setItem('studentProgress', JSON.stringify(data)); }
+    function loadProgress() { let saved = localStorage.getItem('studentProgress'); if(saved) { let data = JSON.parse(saved); document.getElementById('globalStudentName').value = data.name; showToast(`<span lang="hi-IN">أهلاً بعودتك يا </span>${data.name}! 💾`); } }
+    function resetProgress() { playSound('click'); if(confirm(&quot;<span lang="hi-IN">متأكد تريد تمسح كل بياناتك وترجع من الصفر؟ 🤔</span>&quot;)) { localStorage.clear(); showToast(&quot;<span lang="hi-IN">تمت الفرمتة بنجاح</span>! 🧹&quot;); setTimeout(() =&gt; location.reload(), 1500); } }
+
+    let devClicks = 0; let devTimer;
+    function triggerDevMode() {
+        devClicks++; clearTimeout(devTimer);
+        if (devClicks &gt;= 3 &amp;&amp; devClicks &lt; 7) { showToast(`<span lang="hi-IN">أنت على بُعد </span>${7 - devClicks} <span lang="hi-IN">خطوات لتصبح مطوراً 👨‍💻</span>`); } 
+        else if (devClicks === 7) { showToast(&quot;<span lang="hi-IN">تم تفعيل وضع الهاكر 💀</span>&quot;); document.body.setAttribute('data-theme', 'hacker'); playSound('win'); devClicks = 0; }
+        devTimer = setTimeout(() =&gt; devClicks = 0, 2000);
+    }
+    function showToast(msg) { let toast = document.getElementById(&quot;devToast&quot;); toast.innerText = msg; toast.className = &quot;show&quot;; setTimeout(() =&gt; toast.className = toast.className.replace(&quot;show&quot;, &quot;&quot;), 2500); }
+
+    const dictionaryDB = {
+        &quot;Computer&quot;: &quot;<span lang="hi-IN">جهاز إلكتروني يستقبل البيانات ويعالجها ويخزنها ويخرجها كمعلومات</span>.&quot;,
+        &quot;Data&quot;: &quot;<span lang="hi-IN">البيانات</span>: <span lang="hi-IN">هي مجموعة الحروف والأرقام </span>(<span lang="hi-IN">الحقائق الخام</span>) <span lang="hi-IN">قبل المعالجة</span>.&quot;,
+        &quot;Information&quot;: &quot;<span lang="hi-IN">المعلومات</span>: <span lang="hi-IN">هي الناتج الواضح بعد عملية معالجة البيانات</span>.&quot;,
+        &quot;Processing&quot;: &quot;<span lang="hi-IN">المعالجة</span>: <span lang="hi-IN">عملية تحويل البيانات من شكل إلى آخر حسب البرنامج</span>.&quot;,
+        &quot;Hardware&quot;: &quot;<span lang="hi-IN">الكيان المادي</span>: <span lang="hi-IN">المكونات الملموسة والصلبة للحاسوب</span>.&quot;,
+        &quot;Software&quot;: &quot;<span lang="hi-IN">الكيان البرمجي</span>: <span lang="hi-IN">البرامج والأنظمة التي تدير العتاد</span>.&quot;,
+        &quot;Microcontroller&quot;: &quot;<span lang="hi-IN">المتحكم الدقيق</span>: <span lang="hi-IN">أصغر حاسوب مبني بقطعة واحدة للتحكم بالأجهزة</span>.&quot;,
+        &quot;Mainframe&quot;: &quot;<span lang="hi-IN">الحاسوب الكبير</span>: <span lang="hi-IN">جهاز ضخم يستخدم في الجامعات ودوائر الدولة</span>.&quot;,
+        &quot;Supercomputer&quot;: &quot;<span lang="hi-IN">الحاسوب الفائق</span>: <span lang="hi-IN">أسرع وأكبر الحواسيب للعمليات المعقدة</span>.&quot;,
+        &quot;Analog&quot;: &quot;<span lang="hi-IN">الحاسوب التناظري</span>: <span lang="hi-IN">يعالج بيانات متغيرة باستمرار </span>(<span lang="hi-IN">كالحرارة</span>).&quot;,
+        &quot;Digital&quot;: &quot;<span lang="hi-IN">الحاسوب الرقمي</span>: <span lang="hi-IN">يعالج بيانات متقطعة </span>(<span lang="hi-IN">أرقام</span>).&quot;,
+        &quot;Hybrid&quot;: &quot;<span lang="hi-IN">الحاسوب المهجن</span>: <span lang="hi-IN">يجمع بين سرعة التناظري ودقة خزن الرقمي</span>.&quot;,
+        &quot;Linux&quot;: &quot;<span lang="hi-IN">لينكس</span>: <span lang="hi-IN">نظام تشغيل رسومي واسع الانتشار ويدعم الإنترنت</span>.&quot;
+    };
+    function showDictWord(word, e) { if(e) e.stopPropagation(); playSound('click'); let def = dictionaryDB[word] || &quot;<span lang="hi-IN">تعريف غير متوفر حالياً</span>.&quot;; document.getElementById('dictTitle').innerText = word; document.getElementById('dictDesc').innerText = def; document.getElementById('dictModal').classList.remove('hidden'); }
+    function highlightDictWords(text) {
+        let res = text;
+        Object.keys(dictionaryDB).forEach(word =&gt; { let regex = new RegExp(`\\b${word}\\b`, 'g'); if(!res.includes(`'${word}'`)) { res = res.replace(regex, `&lt;span class=&quot;dict-word&quot; onclick=&quot;showDictWord('${word}', event)&quot;&gt;$&amp;&lt;/span&gt;`); } });
+        return res;
+    }
+
+    // =====================================
+    // 1. <span lang="hi-IN">الوظائف العامة والتنقل</span>
+    // =====================================
+    let currentTreeScale = 0.65;
+    function zoomTree(step) { playSound('click'); currentTreeScale += step; if(currentTreeScale &lt; 0.4) currentTreeScale = 0.4; if(currentTreeScale &gt; 1.5) currentTreeScale = 1.5; document.getElementById('mindmapTree').style.transform = `scale(${currentTreeScale})`; }
+    function toggleTheme() { playSound('click'); const body = document.body; const icon = document.getElementById('theme-icon'); if (body.getAttribute('data-theme') === 'light' || body.getAttribute('data-theme') === 'hacker') { body.removeAttribute('data-theme'); icon.innerText = '☀️'; } else { body.setAttribute('data-theme', 'light'); icon.innerText = '🌙'; } }
+
+    function openSection(sectionId) {
+        playSound('click');
+        if (document.getElementById('welcome-screen').style.display !== 'none') {
+            let nameInput = document.getElementById('globalStudentName').value.trim();
+            if (!nameInput) { alert(&quot;<span lang="hi-IN">يرجى إدخال اسمك قبل الدخول</span>!&quot;); return; }
+            globalStudentName = nameInput; saveProgress();
+            
+            let firstName = globalStudentName.split(&quot; &quot;)[0];
+            if (maleNames.includes(firstName)) { studentGender = &quot;male&quot;; } 
+            else if (femaleNames.includes(firstName) || firstName.endsWith(&quot;<span lang="hi-IN">ة</span>&quot;) || globalStudentName.endsWith(&quot;<span lang="hi-IN">ة</span>&quot;)) { studentGender = &quot;female&quot;; } 
+            else { studentGender = &quot;male&quot;; }
+
+            let titleStr = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">خبيرة الحاسوب</span>: &quot; : &quot;<span lang="hi-IN">خبير الحاسوب</span>: &quot;;
+            document.getElementById('fc-displayName').innerText = titleStr + globalStudentName;
+            document.getElementById('fc-end-title').innerText = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">عاشت ايدج يا خبيرة الحاسوب</span>! 🏆&quot; : &quot;<span lang="hi-IN">عاشت ايدك يا خبير الحاسوب</span>! 🏆&quot;;
+            
+            let jokeStr = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">طحنتي البطاقات طحن يا </span>&quot; + globalStudentName + &quot; ! <span lang="hi-IN">صرتي مبرمجة ومعدلة 💻🔥</span>&quot; : &quot;<span lang="hi-IN">طحنت البطاقات طحن يا </span>&quot; + globalStudentName + &quot; ! <span lang="hi-IN">صرت مبرمج ومعدل 💻🔥</span>&quot;;
+            document.getElementById('fc-final-joke').innerText = jokeStr;
+        }
+        
+        if(sectionId !== 'mcq') clearInterval(quizTimerInterval);
+
+        document.getElementById('welcome-screen').style.display = 'none'; document.getElementById('top-nav').style.display = 'block'; document.getElementById('main-content').style.display = 'block';
+        document.querySelectorAll('.content-section').forEach(sec =&gt; sec.style.display = 'none'); document.getElementById(sectionId).style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach(btn =&gt; btn.classList.remove('active-nav')); document.getElementById('nav-' + sectionId).classList.add('active-nav');
+        window.scrollTo(0, 0);
+
+        if (sectionId === 'flashcards') { document.getElementById('fc-end-screen').style.display = 'none'; document.getElementById('fc-app-container').style.display = 'block'; loadFlashcard(fcCurrentIndex); } 
+        else if (sectionId === 'fillblanks') { if(activeFibData.length === 0) startFibGame(); } 
+        else if (sectionId === 'dragdrop') { if(document.getElementById('dd-pool').innerHTML.trim() === '') startDdGame(); }
+    }
+
+    function goHome() { playSound('click'); clearInterval(quizTimerInterval); document.getElementById('main-content').style.display = 'none'; document.getElementById('top-nav').style.display = 'none'; document.getElementById('welcome-screen').style.display = 'flex'; window.scrollTo(0, 0); }
+    function toggleQA(btn) { playSound('click'); let answerDiv = btn.nextElementSibling; if (answerDiv.style.display === &quot;none&quot; || answerDiv.style.display === &quot;&quot;) { answerDiv.style.display = &quot;block&quot;; btn.innerHTML = &quot;<span lang="hi-IN">إخفاء الجواب 🙈</span>&quot;; btn.classList.add(&quot;active&quot;); } else { answerDiv.style.display = &quot;none&quot;; btn.innerHTML = &quot;<span lang="hi-IN">إظهار الجواب 👁️</span>&quot;; btn.classList.remove(&quot;active&quot;); } }
+    function fireConfetti() { const colors = ['#ffb74d', '#00a8cc', '#4caf50', '#e53935', '#9c27b0']; for(let i=0; i&lt;100; i++) { let conf = document.createElement('div'); conf.className = 'confetti'; conf.style.left = Math.random() * 100 + 'vw'; conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; conf.style.animationDuration = (Math.random() * 3 + 2) + 's'; conf.style.animationDelay = (Math.random() * 1) + 's'; document.body.appendChild(conf); setTimeout(() =&gt; conf.remove(), 5000); } }
+
+    window.addEventListener('scroll', () =&gt; { const sections = ['summary', 'qa']; let active = false; sections.forEach(id =&gt; { if(document.getElementById(id).style.display === 'block') active = true; }); if(active) { let winScroll = document.body.scrollTop || document.documentElement.scrollTop; let height = document.documentElement.scrollHeight - document.documentElement.clientHeight; let scrolled = (winScroll / height) * 100; document.getElementById('read-progress').style.width = scrolled + &quot;%&quot;; } else { document.getElementById('read-progress').style.width = &quot;0%&quot;; } });
+
+    // =====================================
+    // <span lang="hi-IN">الكلمات المتقاطعة</span>
+    // =====================================
+    const cwData = [
+        { word: &quot;<span lang="hi-IN">المعالجة</span>&quot;, clue: &quot;<span lang="hi-IN">عملية تحويل البيانات من شكل إلى آخر</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">المعلومات</span>&quot;, clue: &quot;<span lang="hi-IN">ناتج معالجة البيانات ويمكن الاستفادة منها</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">التناظري</span>&quot;, clue: &quot;<span lang="hi-IN">حاسوب يعالج البيانات التي تتغير باستمرار كالحرارة</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">الرقمي</span>&quot;, clue: &quot;<span lang="hi-IN">حاسوب يستعمل في البيانات المتقطعة المتمثلة بالأعداد</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">المهجن</span>&quot;, clue: &quot;<span lang="hi-IN">حاسوب يجمع خصائص الحاسوب الرقمي والتناظري</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">المادي</span>&quot;, clue: &quot;<span lang="hi-IN">الكيان </span>(Hardware) <span lang="hi-IN">الذي يمثل المكونات الصلبة</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">ويندوز</span>&quot;, clue: &quot;<span lang="hi-IN">نظام تشغيل انتشر بشكل واسع في الحواسيب الشخصية</span>.&quot; },
+        { word: &quot;<span lang="hi-IN">لينكس</span>&quot;, clue: &quot;<span lang="hi-IN">نظام تشغيل رسومي يدعم الإنترنت يشابه اليونكس</span>.&quot; }
+    ];
+    let cwSolvedCount = 0;
+
+    function renderCW() {
+        let container = document.getElementById('cw-container'); let html = '';
+        cwData.forEach((item, i) =&gt; {
+            html += `&lt;div class=&quot;cw-item&quot; id=&quot;cw-item-${i}&quot;&gt;
+                        &lt;div class=&quot;cw-clue&quot;&gt;${i+1}. ${item.clue}&lt;/div&gt;
+                        &lt;div class=&quot;cw-boxes&quot; id=&quot;cw-boxes-${i}&quot;&gt;`;
+            for(let j = 0; j &lt; item.word.length; j++) { html += `&lt;div class=&quot;cw-box&quot; id=&quot;cw-box-${i}-${j}&quot;&gt;&lt;/div&gt;`; }
+            html += `   &lt;/div&gt;
+                        &lt;div class=&quot;cw-input-area&quot; id=&quot;cw-input-area-${i}&quot;&gt;
+                            &lt;input type=&quot;text&quot; id=&quot;cw-input-${i}&quot; class=&quot;cw-input&quot; placeholder=&quot;<span lang="hi-IN">اكتب الكلمة هنا</span>...&quot;&gt;
+                            &lt;button class=&quot;cw-btn&quot; onclick=&quot;checkCW(${i})&quot;&gt;<span lang="hi-IN">تأكيد</span>&lt;/button&gt;
+                        &lt;/div&gt;
+                        &lt;button class=&quot;action-btn&quot; id=&quot;cw-solve-btn-${i}&quot; style=&quot;margin-top:10px; padding:10px; width:auto; display:inline-block;&quot; onclick=&quot;openCWInput(${i})&quot;&gt;<span lang="hi-IN">حل الكلمة ✍️</span>&lt;/button&gt;
+                     &lt;/div&gt;`;
+        });
+        container.innerHTML = html; cwSolvedCount = 0; document.getElementById('cw-end-screen').classList.add('hidden');
+    }
+
+    function openCWInput(i) { playSound('click'); document.getElementById(`cw-solve-btn-${i}`).style.display = 'none'; document.getElementById(`cw-input-area-${i}`).style.display = 'flex'; document.getElementById(`cw-input-${i}`).focus(); }
+
+    function checkCW(i) {
+        let inputVal = document.getElementById(`cw-input-${i}`).value.trim().replace(/<span lang="hi-IN">أ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">إ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">آ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">ة</span>/g, '<span lang="hi-IN">ه</span>');
+        let targetWord = cwData[i].word.replace(/<span lang="hi-IN">أ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">إ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">آ</span>/g, '<span lang="hi-IN">ا</span>').replace(/<span lang="hi-IN">ة</span>/g, '<span lang="hi-IN">ه</span>');
+        if (inputVal === targetWord) {
+            playSound('correct');
+            for(let j = 0; j &lt; cwData[i].word.length; j++) { let box = document.getElementById(`cw-box-${i}-${j}`); box.innerText = cwData[i].word[j]; box.classList.add('filled'); }
+            document.getElementById(`cw-input-area-${i}`).style.display = 'none'; cwSolvedCount++;
+            if (cwSolvedCount === cwData.length) { setTimeout(() =&gt; { playSound('win'); fireConfetti(); document.getElementById('cw-end-screen').classList.remove('hidden'); }, 500); }
+        } else {
+            playSound('wrong'); let inputField = document.getElementById(`cw-input-${i}`); inputField.style.borderColor = 'var(--wrong-color)';
+            inputField.classList.add('wrong'); inputField.style.animation = 'shake 0.4s';
+            setTimeout(() =&gt; { inputField.style.animation = ''; inputField.style.borderColor = 'var(--cyan-border)'; }, 400);
+        }
+    }
+    function resetCW() { playSound('click'); renderCW(); }
+
+    // =====================================
+    // Drag &amp; Drop <span lang="hi-IN">المكونات المادية والبرمجية</span>
+    // =====================================
+    const originalDdItems = [
+        { id: 'dd1', text: '<span lang="hi-IN">أجهزة الإدخال</span>', correctZone: 'hw' },
+        { id: 'dd2', text: '<span lang="hi-IN">أجهزة الإخراج</span>', correctZone: 'hw' },
+        { id: 'dd3', text: '<span lang="hi-IN">وحدة المعالجة</span>', correctZone: 'hw' },
+        { id: 'dd4', text: '<span lang="hi-IN">نظام التشغيل </span>(<span lang="hi-IN">ويندوز</span>)', correctZone: 'sw' },
+        { id: 'dd5', text: '<span lang="hi-IN">برنامج الفوتوشوب</span>', correctZone: 'sw' },
+        { id: 'dd6', text: '<span lang="hi-IN">برامج الأوفيس</span>', correctZone: 'sw' }
+    ];
+    let ddItems = []; let selectedDdItem = null;
+
+    function startDdGame() {
+        playSound('click'); ddItems = JSON.parse(JSON.stringify(originalDdItems.sort(() =&gt; 0.5 - Math.random())));
+        document.getElementById('zone-hw').innerHTML = '&lt;div class=&quot;dd-title&quot;&gt;<span lang="hi-IN">مكونات مادية </span>(Hardware) 🖥️&lt;/div&gt;';
+        document.getElementById('zone-sw').innerHTML = '&lt;div class=&quot;dd-title&quot;&gt;<span lang="hi-IN">مكونات برمجية </span>(Software) 💽&lt;/div&gt;';
+        document.getElementById('dd-check-btn').classList.remove('hidden'); document.getElementById('dd-check-btn').disabled = false;
+        document.getElementById('dd-reset-btn').classList.add('hidden'); renderDdPool();
+    }
+
+    function renderDdPool() {
+        let pool = document.getElementById('dd-pool'); pool.innerHTML = '';
+        ddItems.forEach(item =&gt; { if(!item.placed) { let div = document.createElement('div'); div.className = 'dd-item'; div.id = item.id; div.innerText = item.text; div.onclick = () =&gt; selectDdItem(item.id); pool.appendChild(div); } });
+    }
+
+    function selectDdItem(id) {
+        playSound('click'); document.querySelectorAll('.dd-item').forEach(el =&gt; el.classList.remove('selected'));
+        document.querySelectorAll('.dd-zone').forEach(el =&gt; el.classList.add('active-zone'));
+        document.getElementById(id).classList.add('selected'); selectedDdItem = id;
+    }
+
+    function dropItem(zoneId) {
+        if(!selectedDdItem) return; playSound('click'); let itemObj = ddItems.find(i =&gt; i.id === selectedDdItem); itemObj.placed = zoneId;
+        let el = document.getElementById(selectedDdItem); el.classList.remove('selected'); el.onclick = () =&gt; returnItemToPool(itemObj.id);
+        document.getElementById('zone-' + zoneId).appendChild(el); document.querySelectorAll('.dd-zone').forEach(el =&gt; el.classList.remove('active-zone')); selectedDdItem = null;
+    }
+
+    function returnItemToPool(id) { playSound('click'); let itemObj = ddItems.find(i =&gt; i.id === id); itemObj.placed = null; renderDdPool(); let el = document.getElementById(id); if(el &amp;&amp; el.parentNode.classList.contains('dd-zone')) { el.remove(); } }
+
+    function checkDdAnswers() {
+        let allPlaced = ddItems.every(i =&gt; i.placed); if(!allPlaced) { alert(&quot;<span lang="hi-IN">انقل كل الكلمات قبل التحقق</span>!&quot;); return; }
+        playSound('click'); let mistakes = 0;
+        ddItems.forEach(item =&gt; { let el = document.getElementById(item.id); el.onclick = null; if(item.placed === item.correctZone) { el.classList.add('correct'); } else { el.classList.add('wrong'); mistakes++; } });
+        document.getElementById('dd-check-btn').disabled = true; document.getElementById('dd-reset-btn').classList.remove('hidden');
+        if(mistakes === 0) { playSound('win'); fireConfetti(); alert(studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">عاشت ايدج يا خبيرة</span>! <span lang="hi-IN">تصنيفج </span>100% 👏&quot; : &quot;<span lang="hi-IN">عاشت ايدك يا خبير</span>! <span lang="hi-IN">تصنيفك </span>100% 👏&quot;); } 
+        else { playSound('wrong'); alert(studentGender === &quot;female&quot; ? `<span lang="hi-IN">عندج </span>${mistakes} <span lang="hi-IN">أخطاء بالترتيب، راجعي</span>!` : `<span lang="hi-IN">عندك </span>${mistakes} <span lang="hi-IN">أخطاء بالترتيب، راجع</span>!`); }
+    }
+
+    // =====================================
+    // <span lang="hi-IN">املأ الفراغات</span>
+    // =====================================
+    const dbFibQuestions = [
+        { q: &quot;<span lang="hi-IN">الحاسوب جهاز له القدرة على معالجة </span>__________ <span lang="hi-IN">بسرعة ودقة</span>.&quot;, a: [&quot;<span lang="hi-IN">البيانات</span>&quot;] },
+        { q: &quot;__________ <span lang="hi-IN">هي عملية تحويل البيانات من شكل إلى آخر</span>.&quot;, a: [&quot;<span lang="hi-IN">المعالجة</span>&quot;, &quot;<span lang="hi-IN">المعالجه</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">يتعامل الحاسوب مع البيانات </span>__________ <span lang="hi-IN">فقط</span>.&quot;, a: [&quot;<span lang="hi-IN">الرقمية</span>&quot;, &quot;<span lang="hi-IN">الرقميه</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">المكونات </span>__________ <span lang="hi-IN">هي المكونات الصلبة في الحاسوب</span>.&quot;, a: [&quot;<span lang="hi-IN">المادية</span>&quot;, &quot;<span lang="hi-IN">الماديه</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">نظام التشغيل </span>__________ <span lang="hi-IN">مطور في شركة أبل </span>(Apple).&quot;, a: [&quot;<span lang="hi-IN">ماك</span>&quot;, &quot;mac&quot;, &quot;mac os&quot;] },
+        { q: &quot;<span lang="hi-IN">الحاسوب </span>__________ <span lang="hi-IN">يعالج البيانات التي تتغير باستمرار</span>.&quot;, a: [&quot;<span lang="hi-IN">التناظري</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">الحاسوب </span>__________ <span lang="hi-IN">يجمع خصائص الحاسوب الرقمي والتناظري</span>.&quot;, a: [&quot;<span lang="hi-IN">المهجن</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">المتحكم </span>__________ <span lang="hi-IN">هو حاسوب مبني داخل قطعة إلكترونية واحدة</span>.&quot;, a: [&quot;<span lang="hi-IN">الدقيق</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">أكبر الحواسيب حجماً وسرعة هو الحاسوب </span>__________.&quot;, a: [&quot;<span lang="hi-IN">الفائق</span>&quot;] },
+        { q: &quot;<span lang="hi-IN">البرامج التطبيقية تشمل برامج الأوفيس و</span>__________ <span lang="hi-IN">الصور</span>.&quot;, a: [&quot;<span lang="hi-IN">محررات</span>&quot;, &quot;<span lang="hi-IN">محرر</span>&quot;] }
+    ];
+    let activeFibData = []; let currentFibIndex = 0; let fibPoints = 0;
+
+    function startFibGame() {
+        activeFibData = JSON.parse(JSON.stringify(dbFibQuestions.sort(() =&gt; 0.5 - Math.random()))); currentFibIndex = 0; fibPoints = 0;
+        document.getElementById('fibResultScreen').classList.add('hidden'); document.querySelector('#fillblanks .quiz-container').classList.remove('hidden'); loadFibQuestion();
+    }
+
+    function loadFibQuestion() {
+        document.getElementById('fibInput').value = ''; document.getElementById('fibInput').disabled = false;
+        document.getElementById('fibCheckBtn').classList.remove('hidden'); document.getElementById('fibNextBtn').classList.add('hidden');
+        document.getElementById('fibFeedback').style.display = 'none'; document.getElementById('fibFeedback').className = 'fib-feedback';
+        document.getElementById('fibPointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${fibPoints}`; document.getElementById('fibQCountText').innerText = `<span lang="hi-IN">س </span>${currentFibIndex + 1}/${activeFibData.length}`;
+        document.getElementById('fibQuestionText').innerText = activeFibData[currentFibIndex].q; document.getElementById('fibInput').focus();
+    }
+
+    function checkFibAnswer() {
+        let input = document.getElementById('fibInput').value.trim().toLowerCase(); if(input === &quot;&quot;) return;
+        playSound('click'); let currentQ = activeFibData[currentFibIndex]; let isCorrect = currentQ.a.some(ans =&gt; input === ans.toLowerCase());
+        let feedbackBox = document.getElementById('fibFeedback'); feedbackBox.style.display = 'block';
+        document.getElementById('fibInput').disabled = true; document.getElementById('fibCheckBtn').classList.add('hidden'); document.getElementById('fibNextBtn').classList.remove('hidden');
+
+        if(isCorrect) { playSound('correct'); fibPoints += 10; document.getElementById('fibPointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${fibPoints}`; feedbackBox.classList.add('fib-correct'); feedbackBox.innerText = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">عفية عليج</span>! <span lang="hi-IN">إجابة دقيقة 👏</span>&quot; : &quot;<span lang="hi-IN">عفية عليك</span>! <span lang="hi-IN">إجابة دقيقة 👏</span>&quot;; } 
+        else { playSound('wrong'); feedbackBox.classList.add('fib-wrong'); feedbackBox.innerText = studentGender === &quot;female&quot; ? `<span lang="hi-IN">غلط يا معودة</span>! <span lang="hi-IN">الجواب الصحيح هو</span>: (${currentQ.a[0]}) 🤦‍♀️` : `<span lang="hi-IN">غلط يا معود</span>! <span lang="hi-IN">الجواب الصحيح هو</span>: (${currentQ.a[0]}) 🤦‍♂️`; }
+    }
+
+    function nextFibQuestion() {
+        playSound('click'); currentFibIndex++;
+        if(currentFibIndex &lt; activeFibData.length) { loadFibQuestion(); }
+        else {
+            playSound('win'); fireConfetti(); document.querySelector('#fillblanks .quiz-container').classList.add('hidden');
+            let resScreen = document.getElementById('fibResultScreen'); resScreen.classList.remove('hidden'); document.getElementById('fibEndTitle').innerText = `<span lang="hi-IN">النتيجة النهائية</span>: ${fibPoints} <span lang="hi-IN">نقطة</span>`;
+            let joke = &quot;&quot;;
+            if(fibPoints === 100) joke = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">حفظج فول</span>! <span lang="hi-IN">طابعة لو عقل؟ 🧠🔥</span>&quot; : &quot;<span lang="hi-IN">حفظك فول</span>! <span lang="hi-IN">طابعة لو عقل؟ 🧠🔥</span>&quot;;
+            else if(fibPoints &gt;= 60) joke = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">زين</span>.. <span lang="hi-IN">ذاكرتج تشتغل، يرادلج شوية تركيز 🧐</span>&quot; : &quot;<span lang="hi-IN">زين</span>.. <span lang="hi-IN">ذاكرتك تشتغل، يرادلك شوية تركيز 🧐</span>&quot;;
+            else joke = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">ذاكرتج مثل السمجة، ارجعي راجعي 😂🐟</span>&quot; : &quot;<span lang="hi-IN">ذاكرتك مثل السمجة، ارجع راجع 😂🐟</span>&quot;;
+            document.getElementById('fibEndJoke').innerText = joke;
+        }
+    }
+
+    // =====================================
+    // <span lang="hi-IN">الأسئلة المقالية</span>
+    // =====================================
+    const qaData = [
+        { q: &quot;<span lang="hi-IN">س</span>1: <span lang="hi-IN">ما هو الحاسوب </span>(Computer)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">كلمة مشتقة من كلمة يحسب، وهو جهاز له القدرة على معالجة البيانات بسرعة ودقة عالية وفقاً لعدد من التعليمات </span>(<span lang="hi-IN">البرنامج</span>) <span lang="hi-IN">للوصول للنتائج ثم تخزينها واسترجاعها أو إخراجها كمعلومات</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>2: <span lang="hi-IN">ما هي البيانات </span>(Data) <span lang="hi-IN">وما هي المعلومات </span>(Information)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">البيانات</span>: <span lang="hi-IN">هي مجموعة الحروف أو الرموز أو الأرقام التي تقام عليها المعالجة بالحاسوب</span>.\n<span lang="hi-IN">المعلومات</span>: <span lang="hi-IN">هي ناتج معالجة البيانات، وتكون بصورة أوضح يمكن للإنسان الاستفادة منها للتخطيط وإنجاز موضوع ما</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>3: <span lang="hi-IN">ما هي صور البيانات الرقمية التي يتعامل معها الحاسوب؟</span>&quot;, a: &quot;1- <span lang="hi-IN">النصوص </span>(Text): <span lang="hi-IN">كلمات وأرقام</span>.\n2- <span lang="hi-IN">الصور والرسومات </span>(Image).\n3- <span lang="hi-IN">الفيديو </span>(Video).\n4- <span lang="hi-IN">الصوت </span>(Sound).&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>4: <span lang="hi-IN">اذكر ثلاثة من مميزات الحاسوب؟</span>&quot;, a: &quot;1. <span lang="hi-IN">سرعة إنجاز العمليات ودخول البيانات واسترجاع المعلومات</span>.\n2. <span lang="hi-IN">دقة النتائج المتوقفة على دقة المعلومات المدخلة</span>.\n3. <span lang="hi-IN">القدرة على تخزين المعلومات</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>5: <span lang="hi-IN">ما هي المكونات الرئيسية للحاسوب </span>(Computer Components)<span lang="hi-IN">؟</span>&quot;, a: &quot;1. <span lang="hi-IN">الكيان المادي </span>(Hardware): <span lang="hi-IN">هي المكونات الصلبة مثل أجهزة الإدخال والإخراج ووحدة المعالجة والتخزين</span>.\n2. <span lang="hi-IN">الكيان البرمجي </span>(Software): <span lang="hi-IN">هي البرامج التي تتحكم بعمل المكونات المادية مثل نظم التشغيل والبرامج التطبيقية</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>6: <span lang="hi-IN">ما الفرق بين حواسيب الأغراض العامة وحواسيب الأغراض الخاصة؟</span>&quot;, a: &quot;<span lang="hi-IN">العامة</span>: <span lang="hi-IN">تستخدم للأغراض العلمية، التجارية، الإدارية ولها مرونة لأي مكان</span>.\n<span lang="hi-IN">الخاصة</span>: <span lang="hi-IN">صممت لغرض واحد فقط، كالتحكم بالمركبات الفضائية أو المصانع أو الأجهزة المنزلية</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>7: <span lang="hi-IN">ما هو المتحكم الدقيق </span>(Microcontroller)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">هو حاسوب القطعة الواحدة، أصغر الأنواع ويكون مبني داخل قطعة إلكترونية واحدة، يمتاز بقابليات محدودة للتحكم بالأجهزة </span>(<span lang="hi-IN">غسالات، مصاعد</span>).&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>8: <span lang="hi-IN">ما هي مميزات الحاسوب الفائق </span>(Supercomputer)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">أكبرها حجماً وسرعة وأغلاها ثمناً، يخدم آلاف المستخدمين معاً، يستخدم لمعالجة كميات هائلة من البيانات كالتوقعات الجوية والتصميم الهندسي</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>9: <span lang="hi-IN">ما الفرق بين الحاسوب التناظري والرقمي؟</span>&quot;, a: &quot;<span lang="hi-IN">التناظري </span>(Analog): <span lang="hi-IN">يعالج بيانات متغيرة باستمرار </span>(<span lang="hi-IN">حرارة</span>/<span lang="hi-IN">ضغط</span>) <span lang="hi-IN">ويستخدم للتحكم والتصميم</span>.\n<span lang="hi-IN">الرقمي </span>(Digital): <span lang="hi-IN">يستعمل للبيانات المتقطعة </span>(<span lang="hi-IN">الأعداد</span>) <span lang="hi-IN">ويمتاز بالمرونة ويناسب التطبيقات التجارية</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>10: <span lang="hi-IN">ما هو نظام تشغيل لينكس </span>(Linux) <span lang="hi-IN">ولماذا انتشر؟</span>&quot;, a: &quot;<span lang="hi-IN">هو نظام تشغيل مشابه لنظام يونيكس </span>(UNIX) <span lang="hi-IN">ولكنه نظام رسومي يدعم الإنترنت والحاسوب الشخصي، لذا بدأ ينتشر بسرعة أكبر خاصة في أمريكا لتجاوزه تعقيدات يونيكس</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>11: <span lang="hi-IN">ما المقصود بعملية إخراج البيانات </span>(Data Output)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">هي عملية إظهار البيانات التي تمت معالجتها بشكل ورقي أو سمعي أو بصري بحيث يتمكن مستخدم الحاسوب من فهمها</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>12: <span lang="hi-IN">ما المقصود بالتخزين </span>(Storage) <span lang="hi-IN">في عالم الحاسوب؟</span>&quot;, a: &quot;<span lang="hi-IN">هي عملية الاحتفاظ بالبيانات لاسترجاعها لاحقاً، وتسمى الذاكرة </span>(Memory) <span lang="hi-IN">في عالم الحاسوب</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>13: <span lang="hi-IN">ما هي أبرز استخدامات حواسيب الأغراض العامة؟</span>&quot;, a: &quot;<span lang="hi-IN">تستخدم للأغراض العلمية أو التجارية أو الإدارية، مثل أنظمة البنوك والمصارف، حاسبات الرواتب والميزانيات، وحل المعادلات والتصاميم الهندسية</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>14: <span lang="hi-IN">ما هو الحاسوب الدفتري </span>(Notebook) <span lang="hi-IN">وبماذا يتميز؟</span>&quot;, a: &quot;<span lang="hi-IN">يؤدي أغراض الحاسوب المحمول </span>(Laptop) <span lang="hi-IN">ولكن بوزن وحجم أقل، ويستفاد منه في السفر ومن قبل رجال المبيعات</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>15: <span lang="hi-IN">ما هو الحاسوب المنزلي </span>(Home Computer)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">حاسوب عادة لا تتوفر له شاشة عرض بل يربط بشاشة التلفزيون، ويحتوي على برمجيات ترفيهية وتعليمية وألعاب مدمجة أو تعمل بالأقراص</span>.&quot; },
+        { q: &quot;<span lang="hi-IN">س</span>16: <span lang="hi-IN">لماذا أنتج نظام </span>(Linux) <span lang="hi-IN">كبديل لنظام </span>(UNIX)<span lang="hi-IN">؟</span>&quot;, a: &quot;<span lang="hi-IN">لأن نظام يونيكس </span>(UNIX) <span lang="hi-IN">يعتمد على أجهزة محددة وواجهاته معقدة، فتم إنتاج </span>(Linux) <span lang="hi-IN">كنظام رسومي يدعم الإنترنت والحاسوب الشخصي بشكل أسهل وأسرع</span>.&quot; }
+    ];
+
+    function renderQA() {
+        let html = '';
+        qaData.forEach(item =&gt; {
+            let escapedQ = item.q.replace(/'/g, &quot;\\'&quot;); let escapedA = item.a.replace(/'/g, &quot;\\'&quot;).replace(/\n/g, ' ');
+            let highlightedQ = highlightDictWords(item.q);
+            let highlightedA = highlightDictWords(item.a);
+            html += `&lt;div class=&quot;qa-box&quot;&gt;&lt;div class=&quot;question&quot;&gt;&lt;span&gt;${highlightedQ}&lt;/span&gt; &lt;button class=&quot;tts-btn&quot; style=&quot;width:25px; height:25px; font-size:0.9em; flex-shrink:0;&quot; onclick=&quot;speakText('${escapedQ} . <span lang="hi-IN">الجواب </span>. ${escapedA}')&quot;&gt;🔊&lt;/button&gt;&lt;/div&gt;&lt;button class=&quot;toggle-btn&quot; onclick=&quot;toggleQA(this)&quot;&gt;<span lang="hi-IN">إظهار الجواب 👁️</span>&lt;/button&gt;&lt;div class=&quot;answer&quot;&gt;${highlightedA}&lt;/div&gt;&lt;/div&gt;`;
+        });
+        document.getElementById('qa-container').innerHTML = html;
+    }
+
+    // =====================================
+    // <span lang="hi-IN">لعبة التوصيل</span>
+    // =====================================
+    const matchStages = [
+        [ { id: 1, term: &quot;<span lang="hi-IN">البيانات </span>Data&quot;, def: &quot;<span lang="hi-IN">حروف ورموز وأرقام قبل المعالجة</span>.&quot; }, { id: 2, term: &quot;<span lang="hi-IN">المعالجة </span>Processing&quot;, def: &quot;<span lang="hi-IN">عملية تحويل البيانات من شكل لآخر</span>.&quot; }, { id: 3, term: &quot;<span lang="hi-IN">المعلومات </span>Information&quot;, def: &quot;<span lang="hi-IN">الناتج الواضح بعد عملية المعالجة</span>.&quot; }, { id: 4, term: &quot;Hardware&quot;, def: &quot;<span lang="hi-IN">الكيان المادي </span>(<span lang="hi-IN">المكونات الصلبة</span>).&quot; }, { id: 5, term: &quot;Software&quot;, def: &quot;<span lang="hi-IN">الكيان البرمجي </span>(<span lang="hi-IN">البرامج والأنظمة</span>).&quot; } ],
+        [ { id: 6, term: &quot;<span lang="hi-IN">المتحكم الدقيق</span>&quot;, def: &quot;<span lang="hi-IN">حاسوب القطعة الواحدة للتحكم بالأجهزة</span>.&quot; }, { id: 7, term: &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;, def: &quot;<span lang="hi-IN">أكبرها حجماً وسرعة، يخدم الآلاف</span>.&quot; }, { id: 8, term: &quot;<span lang="hi-IN">الحاسوب الكبير</span>&quot;, def: &quot;<span lang="hi-IN">يشغل غرفة ويستخدم بدوائر الدولة</span>.&quot; }, { id: 9, term: &quot;<span lang="hi-IN">الحاسوب التناظري</span>&quot;, def: &quot;<span lang="hi-IN">يعالج بيانات تتغير باستمرار كالحرارة</span>.&quot; }, { id: 10, term: &quot;<span lang="hi-IN">الحاسوب المهجن</span>&quot;, def: &quot;<span lang="hi-IN">يجمع خصائص الحاسوب الرقمي والتناظري</span>.&quot; } ],
+        [ { id: 11, term: &quot;Mac OS&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل مطور في شركة أبل</span>.&quot; }, { id: 12, term: &quot;Linux&quot;, def: &quot;<span lang="hi-IN">نظام رسومي يشبه يونيكس ويدعم الإنترنت</span>.&quot; }, { id: 13, term: &quot;Laptop&quot;, def: &quot;<span lang="hi-IN">حاسوب محمول يوضع على الحجر</span>.&quot; }, { id: 14, term: &quot;PDA&quot;, def: &quot;<span lang="hi-IN">المساعد الرقمي الشخصي</span>.&quot; }, { id: 15, term: &quot;Windows&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل واسع الانتشار للحواسيب الشخصية</span>.&quot; } ]
+    ];
+    let currentStage = 0, selectedTermId = null, selectedDefId = null, matchedPairs = 0;
+    function shuffleArr(array) { for (let i = array.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [array[i], array[j]] = [array[j], array[i]]; } }
+    function initGame() {
+        let stageData = matchStages[currentStage]; document.getElementById('stageText').innerText = `<span lang="hi-IN">المرحلة </span>${currentStage + 1} <span lang="hi-IN">من </span>3`;
+        let terms = [...stageData], defs = [...stageData]; shuffleArr(terms); shuffleArr(defs);
+        let termsHtml = '', defsHtml = '';
+        terms.forEach(t =&gt; { termsHtml += `&lt;div class=&quot;match-btn&quot; id=&quot;term-${t.id}&quot; onclick=&quot;clickTerm(${t.id})&quot;&gt;${t.term}&lt;/div&gt;`; });
+        defs.forEach(d =&gt; { defsHtml += `&lt;div class=&quot;match-btn&quot; id=&quot;def-${d.id}&quot; onclick=&quot;clickDef(${d.id})&quot;&gt;${d.def}&lt;/div&gt;`; });
+        document.getElementById('terms-col').innerHTML = termsHtml; document.getElementById('defs-col').innerHTML = defsHtml; matchedPairs = 0;
+    }
+    function clickTerm(id) { if(document.getElementById(`term-${id}`).classList.contains('matched')) return; playSound('click'); document.querySelectorAll('#terms-col .match-btn').forEach(b =&gt; b.classList.remove('selected')); document.getElementById(`term-${id}`).classList.add('selected'); selectedTermId = id; checkMatch(); }
+    function clickDef(id) { if(document.getElementById(`def-${id}`).classList.contains('matched')) return; playSound('click'); document.querySelectorAll('#defs-col .match-btn').forEach(b =&gt; b.classList.remove('selected')); document.getElementById(`def-${id}`).classList.add('selected'); selectedDefId = id; checkMatch(); }
+    function checkMatch() {
+        if(selectedTermId !== null &amp;&amp; selectedDefId !== null) {
+            let tBtn = document.getElementById(`term-${selectedTermId}`), dBtn = document.getElementById(`def-${selectedDefId}`);
+            if(selectedTermId === selectedDefId) {
+                tBtn.classList.remove('selected'); tBtn.classList.add('matched'); dBtn.classList.remove('selected'); dBtn.classList.add('matched');
+                matchedPairs++; playSound('correct');
+                if(matchedPairs === matchStages[currentStage].length) {
+                    setTimeout(() =&gt; {
+                        currentStage++;
+                        if(currentStage &lt; matchStages.length) { playSound('win'); alert(studentGender === &quot;female&quot; ? `<span lang="hi-IN">عاشت ايدج</span>! <span lang="hi-IN">جاهزة للمرحلة </span>${currentStage+1}<span lang="hi-IN">؟ 📈</span>` : `<span lang="hi-IN">عاشت ايدك</span>! <span lang="hi-IN">جاهز للمرحلة </span>${currentStage+1}<span lang="hi-IN">؟ 📈</span>`); initGame(); } 
+                        else { playSound('win'); fireConfetti(); alert(studentGender === &quot;female&quot; ? `<span lang="hi-IN">قفلت اللعبة يا ذيبة</span>! 📉🏆` : `<span lang="hi-IN">قفلت اللعبة يا ذيب</span>! 📉🏆`); currentStage = 0; initGame(); }
+                    }, 500);
+                }
+            } else { tBtn.classList.add('wrong'); dBtn.classList.add('wrong'); playSound('wrong'); setTimeout(() =&gt; { tBtn.classList.remove('selected', 'wrong'); dBtn.classList.remove('selected', 'wrong'); }, 400); }
+            selectedTermId = null; selectedDefId = null;
+        }
+    }
+    initGame();
+
+    // =====================================
+    // <span lang="hi-IN">البطاقات</span>
+    // =====================================
+    const econFlashcardsData = [
+        { term: &quot;Computer (<span lang="hi-IN">الحاسوب</span>)&quot;, def: &quot;<span lang="hi-IN">جهاز لمعالجة البيانات بسرعة ودقة عالية للوصول للمعلومات</span>.&quot; },
+        { term: &quot;Data (<span lang="hi-IN">البيانات</span>)&quot;, def: &quot;<span lang="hi-IN">مجموعة الحروف والرموز والأرقام التي تقام عليها المعالجة</span>.&quot; },
+        { term: &quot;Information (<span lang="hi-IN">المعلومات</span>)&quot;, def: &quot;<span lang="hi-IN">ناتج معالجة البيانات وتكون بصورة أوضح يمكن الاستفادة منها</span>.&quot; },
+        { term: &quot;Processing (<span lang="hi-IN">المعالجة</span>)&quot;, def: &quot;<span lang="hi-IN">عملية تحويل البيانات من شكل إلى آخر</span>.&quot; },
+        { term: &quot;Hardware (<span lang="hi-IN">الكيان المادي</span>)&quot;, def: &quot;<span lang="hi-IN">المكونات الصلبة للحاسوب </span>(<span lang="hi-IN">إدخال، إخراج، معالجة، تخزين</span>).&quot; },
+        { term: &quot;Software (<span lang="hi-IN">الكيان البرمجي</span>)&quot;, def: &quot;<span lang="hi-IN">البرامج التي تتحكم بعمل المكونات المادية </span>(<span lang="hi-IN">أنظمة وتطبيقات</span>).&quot; },
+        { term: &quot;<span lang="hi-IN">حواسيب أغراض عامة</span>&quot;, def: &quot;<span lang="hi-IN">تمتلك مرونة للاستعمال بالأغراض العلمية والتجارية والإدارية</span>.&quot; },
+        { term: &quot;<span lang="hi-IN">حواسيب أغراض خاصة</span>&quot;, def: &quot;<span lang="hi-IN">صممت لغرض واحد فقط </span>(<span lang="hi-IN">كالتحكم بالمركبات والأجهزة</span>).&quot; },
+        { term: &quot;<span lang="hi-IN">المتحكم الدقيق</span>&quot;, def: &quot;<span lang="hi-IN">أصغر الحواسيب مبني بقطعة واحدة </span>(<span lang="hi-IN">يتحكم بالغسالات والسيارات</span>).&quot; },
+        { term: &quot;Microcomputer&quot;, def: &quot;<span lang="hi-IN">الحاسوب الصغير </span>(<span lang="hi-IN">الشخصي والمحمول</span>) <span lang="hi-IN">للاستخدام المنزلي</span>.&quot; },
+        { term: &quot;Minicomputer&quot;, def: &quot;<span lang="hi-IN">الحاسوب المتوسط، يخدم العشرات ويستخدم بنقاط البيع</span>.&quot; },
+        { term: &quot;Mainframe&quot;, def: &quot;<span lang="hi-IN">الحاسوب الكبير، يشغل غرفة ويستخدم بالجامعات ودوائر الدولة</span>.&quot; },
+        { term: &quot;Supercomputer&quot;, def: &quot;<span lang="hi-IN">الحاسوب الفائق، يخدم الآلاف ويستخدم بالتنبؤ الجوي والتصميم</span>.&quot; },
+        { term: &quot;Analog Computer&quot;, def: &quot;<span lang="hi-IN">يعالج بيانات تتغير باستمرار كالحرارة والضغط</span>.&quot; },
+        { term: &quot;Digital Computer&quot;, def: &quot;<span lang="hi-IN">يعالج البيانات المتقطعة </span>(<span lang="hi-IN">الأعداد</span>) <span lang="hi-IN">وهو الشائع تجارياً</span>.&quot; },
+        { term: &quot;Hybrid Computer&quot;, def: &quot;<span lang="hi-IN">الحاسوب المهجن يجمع سرعة التناظري وسعة خزن الرقمي</span>.&quot; },
+        { term: &quot;Windows&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل انتشر بشكل واسع للحواسيب الشخصية</span>.&quot; },
+        { term: &quot;Mac OS&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل مطور في شركة أبل</span>.&quot; },
+        { term: &quot;UNIX&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل قوي لكن واجهاته معقدة لم ينتشر كثيراً</span>.&quot; },
+        { term: &quot;Linux&quot;, def: &quot;<span lang="hi-IN">نظام تشغيل رسومي يدعم الإنترنت انتشر بسرعة تجاوزاً لتعقيد يونيكس</span>.&quot; },
+        { term: &quot;PDA&quot;, def: &quot;<span lang="hi-IN">المساعد الرقمي الشخصي يربط مع الهاتف ويستخدم قلم كـ مؤشر</span>.&quot; }
+    ];
+    let flashcardsData = [...econFlashcardsData]; let fcCurrentIndex = 0; let fcIsFlipped = false;
+    function shuffleFlashcardsArr(array) { for (let i = array.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [array[i], array[j]] = [array[j], array[i]]; } }
+    function shuffleFlashcards() { playSound('click'); shuffleFlashcardsArr(flashcardsData); fcCurrentIndex = 0; loadFlashcard(fcCurrentIndex); const progress = document.getElementById('fc-progress-text'); progress.innerText = &quot;<span lang="hi-IN">تم الخلط</span>! 🔀&quot;; setTimeout(() =&gt; { progress.innerText = (fcCurrentIndex + 1) + &quot; / &quot; + flashcardsData.length; }, 1000); }
+    function shuffleAndRestartFlashcards() { playSound('click'); document.getElementById('fc-end-screen').style.display = 'none'; document.getElementById('fc-app-container').style.display = 'block'; shuffleFlashcards(); }
+    function loadFlashcard(index) { const card = document.getElementById('fc-card'); if (fcIsFlipped) { card.classList.remove('is-flipped'); fcIsFlipped = false; setTimeout(() =&gt; { updateFlashcardText(index); }, 300); } else { updateFlashcardText(index); } }
+    function updateFlashcardText(index) { document.getElementById('fc-term-text').innerText = flashcardsData[index].term; document.getElementById('fc-definition-text').innerText = flashcardsData[index].def; document.getElementById('fc-progress-text').innerText = (index + 1) + &quot; / &quot; + flashcardsData.length; }
+    function flipFlashcard() { playSound('click'); const card = document.getElementById('fc-card'); card.classList.toggle('is-flipped'); fcIsFlipped = !fcIsFlipped; }
+    function nextFlashcard() { playSound('click'); if (fcCurrentIndex &lt; flashcardsData.length - 1) { fcCurrentIndex++; loadFlashcard(fcCurrentIndex); } else { playSound('win'); fireConfetti(); document.getElementById('fc-app-container').style.display = 'none'; document.getElementById('fc-end-screen').style.display = 'block'; } }
+    function prevFlashcard() { playSound('click'); if (fcCurrentIndex &gt; 0) { fcCurrentIndex--; loadFlashcard(fcCurrentIndex); } }
+
+    // =====================================
+    // <span lang="hi-IN">الامتحان الشامل </span>MCQ
+    // =====================================
+    const dbQuizQuestions = [
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">ما معنى كلمة </span>Computer <span lang="hi-IN">؟</span>&quot;, options: [&quot;<span lang="hi-IN">يكتب</span>&quot;, &quot;<span lang="hi-IN">يرسم</span>&quot;, &quot;<span lang="hi-IN">يحسب</span>&quot;, &quot;<span lang="hi-IN">يطبع</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">كلمة مشتقة من بمعنى يحسب </span>calculate <span lang="hi-IN">وتصنيع للعد</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">ما هي </span>(<span lang="hi-IN">البيانات</span>) <span lang="hi-IN">في الحاسوب؟</span>&quot;, options: [&quot;<span lang="hi-IN">نواتج المعالجة النهائية</span>&quot;, &quot;<span lang="hi-IN">مجموعة الحروف والرموز والأرقام قبل المعالجة</span>&quot;, &quot;<span lang="hi-IN">نظم التشغيل فقط</span>&quot;, &quot;<span lang="hi-IN">الشاشة ولوحة المفاتيح</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">البيانات هي الحقائق الخام التي لم تتم معالجتها مثل الحروف والرموز</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">عملية تحويل البيانات من شكل إلى آخر تُسمى</span>:&quot;, options: [&quot;<span lang="hi-IN">المعالجة </span>(Processing)&quot;, &quot;<span lang="hi-IN">التخزين </span>(Storage)&quot;, &quot;<span lang="hi-IN">الإخراج </span>(Output)&quot;, &quot;<span lang="hi-IN">الإدخال</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">المعالجة هي العملية التي تغير شكل البيانات حسب البرنامج</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">تُقسم صور البيانات الرقمية إلى أربع صور، أحدها ليس منها</span>:&quot;, options: [&quot;<span lang="hi-IN">النصوص</span>&quot;, &quot;<span lang="hi-IN">الصور</span>&quot;, &quot;<span lang="hi-IN">الروائح</span>&quot;, &quot;<span lang="hi-IN">الصوت</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">صور البيانات هي</span>: <span lang="hi-IN">نصوص، صور، فيديو، صوت</span>.&quot; },
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">من خصائص الحاسوب ومميزاته</span>:&quot;, options: [&quot;<span lang="hi-IN">البطء في الإنجاز</span>&quot;, &quot;<span lang="hi-IN">الشعور بالتعب كالإنسان</span>&quot;, &quot;<span lang="hi-IN">سرعة إنجاز العمليات وتخزين المعلومات</span>&quot;, &quot;<span lang="hi-IN">يحتاج لإنسان لاتخاذ القرارات دائماً</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">يمتاز الحاسوب بالسرعة، الدقة، التخزين، والعمل المتواصل بدون تعب</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">يُقصد بـ </span>(<span lang="hi-IN">الكيان المادي </span>Hardware):&quot;, options: [&quot;<span lang="hi-IN">نظام ويندوز</span>&quot;, &quot;<span lang="hi-IN">البرامج التطبيقية مثل الأوفيس</span>&quot;, &quot;<span lang="hi-IN">المكونات الصلبة في الحاسوب</span>&quot;, &quot;<span lang="hi-IN">المعلومات المخزنة</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">الكيان المادي هو القطع الصلبة مثل أجهزة الإدخال والإخراج والمعالجة</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">يُعتبر نظام التشغيل </span>(<span lang="hi-IN">ويندوز</span>) <span lang="hi-IN">من ضمن</span>:&quot;, options: [&quot;<span lang="hi-IN">الكيان المادي </span>Hardware&quot;, &quot;<span lang="hi-IN">الكيان البرمجي </span>Software&quot;, &quot;<span lang="hi-IN">أجهزة الإدخال</span>&quot;, &quot;<span lang="hi-IN">أجهزة الإخراج</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">نظم التشغيل هي برامج أساسية تتحكم بالحاسوب وتمثل الكيان البرمجي</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">تستخدم حواسيب </span>(<span lang="hi-IN">الأغراض الخاصة</span>) <span lang="hi-IN">لـ</span>:&quot;, options: [&quot;<span lang="hi-IN">كل الاستعمالات كالبنوك والمنازل</span>&quot;, &quot;<span lang="hi-IN">غرض واحد فقط صممت من أجله كالتحكم بالمصانع</span>&quot;, &quot;<span lang="hi-IN">تصميم الألعاب فقط</span>&quot;, &quot;<span lang="hi-IN">طباعة التقارير</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">الأغراض الخاصة تصمم لمهمة محددة ولا تملك مرونة للاستعمال العام</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">أصغر أنواع الحواسيب الذي يُبنى داخل قطعة إلكترونية واحدة هو</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب الشخصي </span>PC&quot;, &quot;<span lang="hi-IN">المتحكم الدقيق </span>(Microcontroller)&quot;, &quot;<span lang="hi-IN">الحاسوب الكبير </span>(Mainframe)&quot;, &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">هو حاسوب القطعة الواحدة ويستخدم للتحكم بالغسالات والمصاعد</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">أي الحواسيب يستخدم عادةً في نقاط البيع </span>(Cache Registers)<span lang="hi-IN">؟</span>&quot;, options: [&quot;<span lang="hi-IN">الحاسوب المتوسط </span>(Minicomputer)&quot;, &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;, &quot;<span lang="hi-IN">المتحكم الدقيق</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الكبير</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">الحاسوب المتوسط يخدم عشرات المستخدمين ويستخدم في نقاط البيع</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">حاسوب ضخم يشغل مساحة غرفة ويستخدم بالجامعات ودوائر الدولة</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب المكتبي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الكبير </span>(Mainframe)&quot;, &quot;<span lang="hi-IN">الحاسوب التناظري</span>&quot;, &quot;<span lang="hi-IN">المساعد الرقمي </span>PDA&quot;], answer: 1, exp: &quot;<span lang="hi-IN">الحاسوب الكبير يخدم مئات المستخدمين ويستخدم في الشبكات وحجز التذاكر</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">أي حاسوب يُستخدم للتنبؤ الجوي وفك الشفرات؟</span>&quot;, options: [&quot;<span lang="hi-IN">الحاسوب الفائق </span>(Supercomputer)&quot;, &quot;<span lang="hi-IN">الحاسوب المكتبي</span>&quot;, &quot;<span lang="hi-IN">المتحكم الدقيق</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المهجن</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">الحاسوب الفائق هو الأكبر والأسرع ويستخدم للمهام المعقدة جداً</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب الذي يعالج بيانات تتغير باستمرار كالحرارة والضغط هو</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب الرقمي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب التناظري</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المحمول</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">الحاسوب التناظري </span>(Analog) <span lang="hi-IN">يقيس الجهد الكهربائي المتغير باستمرار</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب </span>(<span lang="hi-IN">الرقمي</span>) <span lang="hi-IN">يتعامل مع</span>:&quot;, options: [&quot;<span lang="hi-IN">بيانات متغيرة باستمرار</span>&quot;, &quot;<span lang="hi-IN">البيانات المتقطعة المتمثلة بالقيم العددية</span>&quot;, &quot;<span lang="hi-IN">ضغط الهواء فقط</span>&quot;, &quot;<span lang="hi-IN">درجات الحرارة</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">الرقمي يعتمد على الأرقام ويناسب التطبيقات التجارية وهو الشائع</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب الذي يجمع سرعة </span>(<span lang="hi-IN">التناظري</span>) <span lang="hi-IN">ودقة خزن </span>(<span lang="hi-IN">الرقمي</span>) <span lang="hi-IN">يُسمى</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المهجن </span>(Hybrid)&quot;, &quot;<span lang="hi-IN">المساعد الرقمي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الدفتري</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">المهجن يجمع أفضل الإمكانيات من النوعين التناظري والرقمي</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">نظام تشغيل </span>(Mac OS) <span lang="hi-IN">من تطوير شركة</span>:&quot;, options: [&quot;<span lang="hi-IN">مايكروسوفت</span>&quot;, &quot;<span lang="hi-IN">أبل </span>(Apple)&quot;, &quot;<span lang="hi-IN">بيل </span>(Bell)&quot;, &quot;<span lang="hi-IN">سون </span>(SUN)&quot;], answer: 1, exp: &quot;<span lang="hi-IN">نظام ماك تعمل به حواسيب ماكنتوش التابعة لشركة أبل</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">نظام التشغيل </span>(Linux) <span lang="hi-IN">يتميز بأنه</span>:&quot;, options: [&quot;<span lang="hi-IN">لا يدعم الإنترنت</span>&quot;, &quot;<span lang="hi-IN">واجهاته معقدة جداً وغير رسومية</span>&quot;, &quot;<span lang="hi-IN">نظام رسومي يدعم الإنترنت يشابه يونيكس</span>&quot;, &quot;<span lang="hi-IN">نظام مخصص للحواسيب التناظرية فقط</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">لينكس ظهر كبديل رسومي أسهل لليونيكس ويدعم الإنترنت</span>.&quot; },
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">جهاز </span>(PDA) <span lang="hi-IN">يرمز إلى</span>:&quot;, options: [&quot;<span lang="hi-IN">المساعد الرقمي الشخصي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الكبير</span>&quot;, &quot;<span lang="hi-IN">نظام التشغيل</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">هو المساعد الرقمي الذي يربط بالهاتف ويستخدم قلماً</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب المحمول </span>(Laptop) <span lang="hi-IN">يتميز بـ</span>:&quot;, options: [&quot;<span lang="hi-IN">لا يحتوي على بطارية</span>&quot;, &quot;<span lang="hi-IN">لا يمكن حمله</span>&quot;, &quot;<span lang="hi-IN">اندماج الشاشة ولوحة المفاتيح واحتوائه على بطارية</span>&quot;, &quot;<span lang="hi-IN">حجمه بحجم الغرفة</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">المحمول يدمج الشاشة والكيبورد ويوضع على الحجر </span>(Lap).&quot; },
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">برنامج الفوتوشوب يُعتبر من</span>:&quot;, options: [&quot;<span lang="hi-IN">أجهزة الإدخال</span>&quot;, &quot;<span lang="hi-IN">نظم التشغيل الأساسية</span>&quot;, &quot;<span lang="hi-IN">البرامج التطبيقية</span>&quot;, &quot;<span lang="hi-IN">الكيان المادي</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">محررات الصور والرسام والأوفيس هي برامج تطبيقية </span>(Software).&quot; },
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">عملية الاحتفاظ بالبيانات لاسترجاعها لاحقاً تسمى</span>:&quot;, options: [&quot;<span lang="hi-IN">الإخراج</span>&quot;, &quot;<span lang="hi-IN">التخزين </span>(Memory)&quot;, &quot;<span lang="hi-IN">المعالجة</span>&quot;, &quot;<span lang="hi-IN">الإدخال</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">التخزين أو الذاكرة هي المكان الذي تحفظ فيه البيانات لاسترجاعها لاحقاً</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">إظهار البيانات التي تمت معالجتها بشكل ورقي أو سمعي أو بصري يسمى</span>:&quot;, options: [&quot;<span lang="hi-IN">إخراج البيانات </span>(Output)&quot;, &quot;<span lang="hi-IN">إدخال البيانات</span>&quot;, &quot;<span lang="hi-IN">معالجة البيانات</span>&quot;, &quot;<span lang="hi-IN">التخزين</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">الإخراج هو عرض البيانات بصيغة يفهمها المستخدم كالصوت أو الورق</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب الذي يستخدم في أنظمة البنوك وحل المعادلات الرياضية هو</span>:&quot;, options: [&quot;<span lang="hi-IN">حواسيب الأغراض الخاصة</span>&quot;, &quot;<span lang="hi-IN">حواسيب الأغراض العامة</span>&quot;, &quot;<span lang="hi-IN">الحاسوب التناظري</span>&quot;, &quot;<span lang="hi-IN">المساعد الرقمي</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">حواسيب الأغراض العامة تمتلك مرونة لجميع الاستخدامات التجارية والعلمية</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">تستخدم حواسيب </span>(<span lang="hi-IN">الأغراض الخاصة</span>) <span lang="hi-IN">في</span>:&quot;, options: [&quot;<span lang="hi-IN">أنظمة البنوك</span>&quot;, &quot;<span lang="hi-IN">التحكم في أجهزة الإنذار والمركبات الفضائية</span>&quot;, &quot;<span lang="hi-IN">طباعة التقارير المدرسية</span>&quot;, &quot;<span lang="hi-IN">تشغيل ألعاب الفيديو المتقدمة</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">صممت لغرض واحد فقط كالتحكم بالسيارات والمصانع والمركبات الفضائية</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب الذي يؤدي أغراض المحمول بوزن وحجم أقل ويفيد في السفر هو</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب المكتبي</span>&quot;, &quot;<span lang="hi-IN">المساعد الرقمي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب الدفتري </span>(Notebook)&quot;, &quot;<span lang="hi-IN">الحاسوب الفائق</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">الحاسوب الدفتري أصغر وأخف من اللابتوب ومناسب جداً للسفر</span>.&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">جهاز محمول باليد يمكن أن يربط مع الهاتف ويعمل كـ هاتف خلوي</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب المنزلي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المكتبي</span>&quot;, &quot;<span lang="hi-IN">المساعد الرقمي الشخصي </span>(PDA)&quot;, &quot;<span lang="hi-IN">الحاسوب التناظري</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">المساعد الرقمي </span>PDA <span lang="hi-IN">يدمج وظائف الهاتف والفاكس وإدخال البيانات بالقلم</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب المهجن </span>(Hybrid) <span lang="hi-IN">يجمع بين</span>:&quot;, options: [&quot;<span lang="hi-IN">سرعة التناظري وقدرة خزن الرقمي</span>&quot;, &quot;<span lang="hi-IN">صغر المكتبي وسرعة الفائق</span>&quot;, &quot;<span lang="hi-IN">واجهة الويندوز وصلابة الماكنتوش</span>&quot;, &quot;<span lang="hi-IN">رخص الثمن وصغر الحجم</span>&quot;], answer: 0, exp: &quot;<span lang="hi-IN">يأخذ القدرة على خزن البيانات من الرقمي وسرعة رد الفعل من التناظري</span>.&quot; },
+        { level: 3, diffName: &quot;🔴 <span lang="hi-IN">صعب</span>&quot;, q: &quot;<span lang="hi-IN">نظام التشغيل </span>(UNIX) <span lang="hi-IN">أنتجته شركة بيل عام </span>1969 <span lang="hi-IN">ولم ينتشر كثيراً بسبب</span>:&quot;, options: [&quot;<span lang="hi-IN">غلاء ثمنه</span>&quot;, &quot;<span lang="hi-IN">اعتماده على أجهزة محددة وواجهاته المعقدة</span>&quot;, &quot;<span lang="hi-IN">عدم قدرته على معالجة البيانات</span>&quot;, &quot;<span lang="hi-IN">حجمه الكبير</span>&quot;], answer: 1, exp: &quot;<span lang="hi-IN">لم ينتشر بسبب اعتماده على أجهزة معينة وتعقيد واجهاته</span>.&quot; },
+        { level: 1, diffName: &quot;🟢 <span lang="hi-IN">سهل</span>&quot;, q: &quot;<span lang="hi-IN">أي من التالي ليس من أمثلة الكيان البرمجي </span>(Software)<span lang="hi-IN">؟</span>&quot;, options: [&quot;<span lang="hi-IN">نظام ويندوز</span>&quot;, &quot;<span lang="hi-IN">برنامج الأوفيس</span>&quot;, &quot;<span lang="hi-IN">لوحة المفاتيح</span>&quot;, &quot;<span lang="hi-IN">نظام لينكس</span>&quot;], answer: 2, exp: &quot;<span lang="hi-IN">لوحة المفاتيح هي من الكيان المادي </span>(Hardware).&quot; },
+        { level: 2, diffName: &quot;🟠 <span lang="hi-IN">متوسط</span>&quot;, q: &quot;<span lang="hi-IN">الحاسوب الذي عادة لا تتوفر له شاشة عرض بل يربط بشاشة التلفزيون هو</span>:&quot;, options: [&quot;<span lang="hi-IN">الحاسوب المحمول</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المكتبي</span>&quot;, &quot;<span lang="hi-IN">المساعد الرقمي</span>&quot;, &quot;<span lang="hi-IN">الحاسوب المنزلي </span>(Home Computer)&quot;], answer: 3, exp: &quot;<span lang="hi-IN">الحاسوب المنزلي يعتمد غالباً على شاشة التلفزيون ويحتوي على ألعاب وبرامج تسلية</span>.&quot; }
+    ];
+
+    let activeQuizQuestions = []; let qIndex = 0; let quizMode = &quot;normal&quot;; let p2Name = &quot;&quot;;
+    let quizTurn = 1; let scores = {1: 0, 2: 0}; let quizStats = { 1: {correct: 0, wrong: 0}, 2: {correct: 0, wrong: 0} };
+    let quizMistakes = { 1: [], 2: [] }; let quizTimeLeft = 30; const maxQuizNormal = 30; const maxQuizAttack = 60;
+    let quizCombo = 0; let qStartTime = 0; let quizTimings = { 1: [], 2: [] };
+
+    function toggleP2() { let m = document.getElementById('gameMode').value; let p2Input = document.getElementById('p2Name'); if(m === '1v1') p2Input.classList.remove('hidden'); else p2Input.classList.add('hidden'); }
+
+    function startQuiz() {
+        playSound('click'); if(!globalStudentName) { alert(&quot;<span lang="hi-IN">أدخل اسمك قبل البداية</span>!&quot;); goHome(); return; }
+        p2Name = document.getElementById('p2Name').value.trim() || &quot;<span lang="hi-IN">اللاعب الثاني</span>&quot;; quizMode = document.getElementById('gameMode').value;
+        let limit = document.getElementById('qCount').value === 'all' ? dbQuizQuestions.length : parseInt(document.getElementById('qCount').value);
+        activeQuizQuestions = JSON.parse(JSON.stringify(dbQuizQuestions.sort(() =&gt; 0.5 - Math.random()).slice(0, limit)));
+        activeQuizQuestions.forEach(q =&gt; { let opts = q.options.map((opt, i) =&gt; ({ text: opt, isCorrect: i === q.answer })); for (let i = opts.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } q.options = opts.map(o =&gt; o.text); q.answer = opts.findIndex(o =&gt; o.isCorrect); });
+        quizMistakes = { 1: [], 2: [] }; quizStats = { 1: {correct: 0, wrong: 0}, 2: {correct: 0, wrong: 0} }; quizTimings = { 1: [], 2: [] }; scores = {1: 0, 2: 0}; quizTurn = 1; qIndex = 0; quizCombo = 0;
+        document.getElementById('quizStartScreen').classList.add('hidden'); document.getElementById('quizActiveScreen').classList.remove('hidden');
+        if(quizMode === 'timeAttack') { quizTimeLeft = maxQuizAttack; startQuizTimer(); } if(quizMode === '1v1') document.getElementById('turnText').style.display = 'block'; else document.getElementById('turnText').style.display = 'none';
+        loadQuizQuestion();
+    }
+
+    function startQuizTimer() { clearInterval(quizTimerInterval); quizTimerInterval = setInterval(() =&gt; { quizTimeLeft--; updateQuizTimerUI(maxQuizAttack); if (quizTimeLeft &lt;= 0) { clearInterval(quizTimerInterval); checkQuizAnswer(-1, null); setTimeout(nextQuestion, 1500); } }, 1000); }
+
+    function loadQuizQuestion() {
+        document.getElementById('audiencePollBox').style.display = 'none'; document.getElementById('quizNextBtn').classList.add('hidden'); document.getElementById('quizFeedbackBox').style.display = 'none';
+        document.getElementById('btn5050').disabled = false; document.getElementById('btnAudience').disabled = false; document.getElementById('btnTime').disabled = false; document.getElementById('btnSkip').disabled = false;
+        
+        if(quizMode === 'nightmare') {
+            document.querySelectorAll('.life-btn').forEach(b =&gt; b.disabled = true);
+        }
+
+        if(quizMode === '1v1') { document.getElementById('currentPlayerName').innerText = (quizTurn === 1) ? globalStudentName : p2Name; document.getElementById('pointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${scores[quizTurn]}`; } else { document.getElementById('pointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${scores[1]}`; }
+        let qData = activeQuizQuestions[qIndex]; let badge = document.getElementById('diffBadge'); badge.innerText = qData.diffName; badge.className = `diff-badge diff-${qData.level}`;
+        document.getElementById('qCountText').innerText = `<span lang="hi-IN">س </span>${qIndex + 1}/${activeQuizQuestions.length}`; document.getElementById('quizQuestionText').innerText = qData.q;
+        let optionsHtml = &quot;&quot;; let letters = ['A', 'B', 'C', 'D'];
+        qData.options.forEach((opt, index) =&gt; { optionsHtml += `&lt;div class=&quot;opt-wrapper&quot; id=&quot;opt-${index}&quot; onclick=&quot;if(!this.classList.contains('disabled')) checkQuizAnswer(${index}, this)&quot;&gt;&lt;div class=&quot;opt-text&quot;&gt;&lt;span style=&quot;color:var(--timer-fill); font-weight:bold; padding-left:8px;&quot;&gt;${letters[index]} -&lt;/span&gt; ${opt}&lt;/div&gt;&lt;/div&gt;`; });
+        document.getElementById('quizOptionsContainer').innerHTML = optionsHtml; qStartTime = Date.now();
+        
+        clearInterval(quizTimerInterval);
+        if(quizMode === 'nightmare') {
+            quizTimeLeft = 5; updateQuizTimerUI(5);
+            quizTimerInterval = setInterval(() =&gt; {
+                quizTimeLeft--; updateQuizTimerUI(5);
+                if (quizTimeLeft &lt;= 0) { checkQuizAnswer(-1, null); }
+            }, 1000);
+        } else if(quizMode !== 'timeAttack') {
+            quizTimeLeft = maxQuizNormal; updateQuizTimerUI(maxQuizNormal);
+            quizTimerInterval = setInterval(() =&gt; { quizTimeLeft--; updateQuizTimerUI(maxQuizNormal); if (quizTimeLeft &lt;= 0) checkQuizAnswer(-1, null); }, 1000);
+        }
+    }
+
+    function updateQuizTimerUI(max) { document.getElementById('timeText').innerText = quizTimeLeft; let percentage = (quizTimeLeft / max) * 100; document.getElementById('progressFill').style.width = percentage + &quot;%&quot;; document.getElementById('progressFill').style.background = (quizTimeLeft &lt;= 10) ? &quot;var(--wrong-color)&quot; : &quot;var(--timer-fill)&quot;; }
+
+    function checkQuizAnswer(selectedIndex, btnElement) {
+        if(quizMode !== 'timeAttack') clearInterval(quizTimerInterval); 
+        let duration = (Date.now() - qStartTime) / 1000; quizTimings[quizTurn].push({duration: duration, answered: selectedIndex !== -1});
+        let qData = activeQuizQuestions[qIndex]; document.querySelectorAll('#quizOptionsContainer .opt-wrapper').forEach(w =&gt; w.classList.add('disabled'));
+        let fBox = document.getElementById('quizFeedbackBox'); let fTitle = document.getElementById('quizFeedbackTitle'); let fDesc = document.getElementById('quizFeedbackDesc');
+        
+        if (selectedIndex === qData.answer) {
+            playSound('correct'); quizCombo++; quizStats[quizTurn].correct++; let pts = (quizCombo &gt;= 3 &amp;&amp; quizMode !== '1v1') ? 20 : 10; scores[quizTurn] += pts;
+            if(btnElement) btnElement.classList.add('correct'); fBox.style.borderColor = &quot;var(--correct-color)&quot;; fBox.style.backgroundColor = &quot;var(--correct-bg)&quot;; fTitle.innerText = studentGender === &quot;female&quot; ? &quot;✔️ <span lang="hi-IN">صح، بطلة</span>!&quot; : &quot;✔️ <span lang="hi-IN">صح، بطل</span>!&quot;;
+            document.getElementById('quizNextBtn').classList.remove('hidden');
+        } else {
+            playSound('wrong'); quizCombo = 0; quizStats[quizTurn].wrong++; quizMistakes[quizTurn].push({ q: qData.q, userAns: selectedIndex === -1 ? &quot;<span lang="hi-IN">انتهى الوقت ⏳</span>&quot; : qData.options[selectedIndex], correctAns: qData.options[qData.answer], exp: qData.exp });
+            if(btnElement) btnElement.classList.add('wrong'); let correctWrapper = document.getElementById(`opt-${qData.answer}`); if(correctWrapper) correctWrapper.classList.add('correct');
+            fBox.style.borderColor = &quot;var(--wrong-color)&quot;; fBox.style.backgroundColor = &quot;var(--wrong-bg)&quot;; fTitle.innerText = studentGender === &quot;female&quot; ? `❌ <span lang="hi-IN">خطأ يا خبيرة</span>!` : `❌ <span lang="hi-IN">خطأ يا خبير</span>!`;
+            
+            if(quizMode === 'nightmare') {
+                fDesc.innerText = &quot;💀 <span lang="hi-IN">لقد مت</span>! <span lang="hi-IN">خطأ واحد يكلفك اللعبة في هذا الطور</span>.&quot;;
+                fBox.style.display = 'block';
+                setTimeout(() =&gt; { showResults(); }, 2000);
+                return;
+            } else {
+                document.getElementById('quizNextBtn').classList.remove('hidden');
+            }
+        }
+        fDesc.innerText = &quot;<span lang="hi-IN">التوضيح</span>: &quot; + qData.exp; fBox.style.display = 'block';
+        let comboUI = document.getElementById('comboText'); if(quizCombo &gt;= 3 &amp;&amp; quizMode !== '1v1') { comboUI.innerText = `🔥 x${quizCombo}`; comboUI.style.display = 'inline'; } else { comboUI.style.display = 'none'; }
+        if(quizMode === '1v1') document.getElementById('pointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${scores[quizTurn]}`; else document.getElementById('pointsText').innerText = `<span lang="hi-IN">النقاط</span>: ${scores[1]}`;
+        document.getElementById('btnAudience').disabled = true;
+    }
+
+    function askAudience() {
+        playSound('click'); let correct = activeQuizQuestions[qIndex].answer; let btns = document.querySelectorAll('#quizOptionsContainer .opt-wrapper'); let available = []; btns.forEach((btn, i) =&gt; { if(btn.style.display !== 'none') available.push(i); });
+        let pcts = [0, 0, 0, 0]; let correctPct = Math.floor(Math.random() * 25) + 55; 
+        if (available.length === 4) { pcts[correct] = correctPct; let rem = 100 - correctPct; let w1 = Math.floor(Math.random() * (rem - 2)) + 1; let w2 = Math.floor(Math.random() * (rem - w1 - 1)) + 1; let w3 = rem - w1 - w2; let wrongIdx = available.filter(i =&gt; i !== correct); pcts[wrongIdx[0]] = w1; pcts[wrongIdx[1]] = w2; pcts[wrongIdx[2]] = w3; } 
+        else if (available.length === 2) { pcts[correct] = correctPct + 10; let wrongIdx = available.find(i =&gt; i !== correct); pcts[wrongIdx] = 100 - pcts[correct]; }
+        let pollBox = document.getElementById('audiencePollBox'); let chartHtml = ''; let labels = ['A', 'B', 'C', 'D'];
+        btns.forEach((btn, i) =&gt; { let h = pcts[i]; let opacity = btn.style.display === 'none' ? '0.2' : '1'; chartHtml += `&lt;div class=&quot;bar-col&quot; style=&quot;opacity: ${opacity}&quot;&gt;&lt;div class=&quot;bar-pct&quot;&gt;${h}%&lt;/div&gt;&lt;div class=&quot;bar-fill&quot; data-target=&quot;${h}%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bar-label&quot;&gt;${labels[i]}&lt;/div&gt;&lt;/div&gt;`; });
+        document.getElementById('chartContainer').innerHTML = chartHtml; pollBox.style.display = 'block'; setTimeout(() =&gt; { document.querySelectorAll('.bar-fill').forEach(bar =&gt; { bar.style.height = bar.getAttribute('data-target'); }); }, 50); document.getElementById('btnAudience').disabled = true;
+    }
+
+    function skipQuestion() {
+        playSound('click'); if(quizMode !== 'timeAttack') clearInterval(quizTimerInterval); let duration = (Date.now() - qStartTime) / 1000; quizTimings[quizTurn].push({duration: duration, answered: false});
+        let qData = activeQuizQuestions[qIndex]; document.querySelectorAll('#quizOptionsContainer .opt-wrapper').forEach(w =&gt; w.classList.add('disabled'));
+        quizCombo = 0; quizStats[quizTurn].wrong++; quizMistakes[quizTurn].push({ q: qData.q, userAns: &quot;<span lang="hi-IN">تم التخطي ⏭️</span>&quot;, correctAns: qData.options[qData.answer], exp: qData.exp });
+        let correctWrapper = document.getElementById(`opt-${qData.answer}`); if(correctWrapper) correctWrapper.classList.add('skipped');
+        let fBox = document.getElementById('quizFeedbackBox'); fBox.style.borderColor = &quot;var(--skip-color)&quot;; fBox.style.backgroundColor = &quot;var(--skip-bg)&quot;; document.getElementById('quizFeedbackTitle').innerText = &quot;<span lang="hi-IN">تم تخطي السؤال ⏭️</span>&quot;; document.getElementById('quizFeedbackDesc').innerText = &quot;<span lang="hi-IN">التوضيح</span>: &quot; + qData.exp; fBox.style.display = 'block';
+        document.getElementById('btnSkip').disabled = true; document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        playSound('click'); qIndex++;
+        if (qIndex &lt; activeQuizQuestions.length) { loadQuizQuestion(); } 
+        else {
+            if (quizMode === '1v1' &amp;&amp; quizTurn === 1) { alert(studentGender === &quot;female&quot; ? `<span lang="hi-IN">انتهى دورج يا </span>${globalStudentName} 👏\n<span lang="hi-IN">انطي الهاتف لـ </span>${p2Name} <span lang="hi-IN">حتى يجاوب</span>!` : `<span lang="hi-IN">انتهى دورك يا </span>${globalStudentName} 👏\n<span lang="hi-IN">انطي الهاتف لـ </span>${p2Name} <span lang="hi-IN">حتى يجاوب</span>!`); quizTurn = 2; qIndex = 0; quizCombo = 0; if (quizMode === 'timeAttack') { quizTimeLeft = maxQuizAttack; startQuizTimer(); } loadQuizQuestion(); } 
+            else { showResults(); }
+        }
+    }
+
+    function showResults() {
+        playSound('win'); clearInterval(quizTimerInterval); document.getElementById('quizActiveScreen').classList.add('hidden'); document.getElementById('quizResultScreen').classList.remove('hidden');
+        let winTxt = document.getElementById('winnerText'); let scoreContainer = document.getElementById('scoreContainer'); let funnyRankBox = document.getElementById('funnyRankBox'); let analyticsBox = document.getElementById('analyticsBox'); let smartAnalyticsBox = document.getElementById('smartAnalyticsBox'); let certBtn = document.getElementById('certBtn');
+
+        if(quizMode === '1v1') {
+            certBtn.classList.add('hidden'); let p1Perc = ((quizStats[1].correct / activeQuizQuestions.length) * 100).toFixed(0); let p2Perc = ((quizStats[2].correct / activeQuizQuestions.length) * 100).toFixed(0);
+            if(scores[1] &gt; scores[2]) winTxt.innerText = `🏆 <span lang="hi-IN">الفائز</span>: ${globalStudentName}! <span lang="hi-IN">عاشوا اللواعيب 🔥</span>`; else if(scores[2] &gt; scores[1]) winTxt.innerText = `🏆 <span lang="hi-IN">الفائز</span>: ${p2Name}! <span lang="hi-IN">وينر وينر چكن دنر 🍗</span>`; else winTxt.innerText = &quot;🤝 <span lang="hi-IN">تعادل</span>!&quot;;
+            scoreContainer.innerHTML = `&lt;div class=&quot;player-score-box&quot;&gt;&lt;strong style=&quot;color:var(--cyan-border); font-size:18px;&quot;&gt;${globalStudentName}&lt;/strong&gt;&lt;br&gt;<span lang="hi-IN">النسبة</span>: ${p1Perc}% | <span lang="hi-IN">النقاط</span>: ${scores[1]}&lt;/div&gt;&lt;div class=&quot;player-score-box&quot;&gt;&lt;strong style=&quot;color:var(--cyan-border); font-size:18px;&quot;&gt;${p2Name}&lt;/strong&gt;&lt;br&gt;<span lang="hi-IN">النسبة</span>: ${p2Perc}% | <span lang="hi-IN">النقاط</span>: ${scores[2]}&lt;/div&gt;`;
+            funnyRankBox.style.display = &quot;none&quot;; analyticsBox.style.display = &quot;none&quot;; smartAnalyticsBox.style.display = &quot;none&quot;;
+        } else {
+            certBtn.classList.remove('hidden'); winTxt.innerText = `<span lang="hi-IN">النتيجة النهائية يا </span>${globalStudentName}`; let perc = parseFloat(((quizStats[1].correct / activeQuizQuestions.length) * 100).toFixed(1));
+            let rankMsg = &quot;&quot;;
+            if(perc === 100) { rankMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">مبرمجة معتمدة</span>! <span lang="hi-IN">بيل غيتس ديدگلج تحية من أمريكا 💻👑 وينر وينر چكن دنر</span>!&quot; : &quot;<span lang="hi-IN">مبرمج معتمد</span>! <span lang="hi-IN">بيل غيتس ديدگلك تحية من أمريكا 💻👑 وينر وينر چكن دنر</span>!&quot;; fireConfetti(); }
+            else if(perc &gt;= 80) { rankMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">ذيبة ومعدلة، فاهمة الحاسوب وتلعبين بالأنظمة لعب، عاشت ايدج 💪🔥</span>&quot; : &quot;<span lang="hi-IN">ذيب ومعدل، فاهم الحاسوب وتلعب بالأنظمة لعب، عاشت ايدك 💪🔥</span>&quot;; fireConfetti(); }
+            else if(perc &gt;= 50) { rankMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">تمشية حال</span>.. <span lang="hi-IN">دبرتيها گوة</span>! <span lang="hi-IN">يرادلج فورمات و تنصيب ويندوز جديد 🚶‍♀️📉</span>&quot; : &quot;<span lang="hi-IN">تمشية حال</span>.. <span lang="hi-IN">دبرتها گوة</span>! <span lang="hi-IN">يرادلك فورمات و تنصيب ويندوز جديد 🚶‍♂️📉</span>&quot;; }
+            else { rankMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">عزا العزاج</span>! <span lang="hi-IN">الماوس والكيبورد يبجون بالزاوية من وراج</span>! <span lang="hi-IN">ارجعي اقري لا تفضحينا 😂🤦‍♀️</span>&quot; : &quot;<span lang="hi-IN">عزا العزاك</span>! <span lang="hi-IN">الماوس والكيبورد يبجون بالزاوية من وراك</span>! <span lang="hi-IN">ارجع اقرا لا تفضحنا 😂🤦‍♂️</span>&quot;; }
+
+            scoreContainer.innerHTML = `&lt;p style=&quot;font-size: 22px; color: var(--timer-fill); font-weight: bold;&quot;&gt;<span lang="hi-IN">النسبة</span>: ${perc}% (${quizStats[1].correct} <span lang="hi-IN">من </span>${activeQuizQuestions.length})&lt;/p&gt;`;
+            funnyRankBox.innerHTML = rankMsg; funnyRankBox.style.display = &quot;block&quot;; analyticsBox.style.display = &quot;block&quot;;
+
+            let total = quizStats[1].correct + quizStats[1].wrong || 1;
+            document.getElementById('statCorrectText').innerText = quizStats[1].correct; document.getElementById('statCorrectFill').style.width = ((quizStats[1].correct / total) * 100) + &quot;%&quot;;
+            document.getElementById('statWrongText').innerText = quizStats[1].wrong; document.getElementById('statWrongFill').style.width = ((quizStats[1].wrong / total) * 100) + &quot;%&quot;;
+
+            let myTimings = quizTimings[1];
+            if(myTimings.length &gt; 0) {
+                let totalSeconds = myTimings.reduce((sum, t) =&gt; sum + t.duration, 0); let avgTime = (totalSeconds / myTimings.length).toFixed(1);
+                let fastAnswers = myTimings.filter(t =&gt; t.duration &lt; 3 &amp;&amp; t.answered).length; let slowAnswers = myTimings.filter(t =&gt; t.duration &gt; 15).length;
+                document.getElementById('avgTimeText').innerText = avgTime; document.getElementById('fastAnsText').innerText = fastAnswers; document.getElementById('slowAnsText').innerText = slowAnswers;
+                let timingMsg = &quot;&quot;;
+                if(fastAnswers &gt; myTimings.length * 0.3) timingMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">على كيفج يا سوبر كمبيوتر</span>! <span lang="hi-IN">الاستعجال يخليج تغلطين، ديري بالج 😂</span>&quot; : &quot;<span lang="hi-IN">على كيفك يا سوبر كمبيوتر</span>! <span lang="hi-IN">الاستعجال يخليك تغلط، دير بالك 😂</span>&quot;;
+                else if(slowAnswers &gt; myTimings.length * 0.3) timingMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">المعالج مالتج بطيء يرادله تحديث للرام، نص وقتج ضاع بالصفنة 🐢</span>&quot; : &quot;<span lang="hi-IN">المعالج مالتك بطيء يرادله تحديث للرام، نص وقتك ضاع بالصفنة 🐢</span>&quot;;
+                else if(avgTime &lt; 5) timingMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">سريعة ومعدلة، استجابتج للمعلومة أسرع من معالج </span>i9 ⚡&quot; : &quot;<span lang="hi-IN">سريع ومعدل، استجابتك للمعلومة أسرع من معالج </span>i9 ⚡&quot;;
+                else timingMsg = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">توزيع وقتج مثالي، مسيطرة على الحاسوب مثل ما تسيطرين عالماوس 🧠</span>&quot; : &quot;<span lang="hi-IN">توزيع وقتك مثالي، مسيطر على الحاسوب مثل ما تسيطر عالماوس 🧠</span>&quot;;
+                document.getElementById('smartMsgText').innerText = timingMsg; smartAnalyticsBox.style.display = &quot;block&quot;;
+            } else { smartAnalyticsBox.style.display = &quot;none&quot;; }
+        }
+    }
+
+    function showMistakes() {
+        playSound('click'); document.getElementById('quizResultScreen').classList.add('hidden'); document.getElementById('quizReviewScreen').classList.remove('hidden');
+        let container = document.getElementById('mistakesContainer'); let html = &quot;&quot;;
+        if(quizMode === '1v1') { html += renderMistakesList(quizMistakes[1], globalStudentName); html += renderMistakesList(quizMistakes[2], p2Name); } 
+        else { let title = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">أخطائج</span>&quot; : &quot;<span lang="hi-IN">أخطاؤك</span>&quot;; html += renderMistakesList(quizMistakes[1], title); }
+        container.innerHTML = html;
+    }
+
+    function renderMistakesList(mistakesArr, title) {
+        let html = `&lt;h3 style=&quot;color:var(--cyan-border); text-align:right;&quot;&gt;${title}:&lt;/h3&gt;`;
+        if(mistakesArr.length === 0) { let noMistakes = studentGender === &quot;female&quot; ? &quot;<span lang="hi-IN">عاشت ايدج، ما عندج ولا غلطة</span>! 🎉&quot; : &quot;<span lang="hi-IN">عاشت ايدك، ما عندك ولا غلطة</span>! 🎉&quot;; html += `&lt;p style='color:var(--correct-color); font-size:16px; text-align:right;'&gt;${noMistakes}&lt;/p&gt;`; } 
+        else { mistakesArr.forEach((m) =&gt; { html += `&lt;div class=&quot;mistake-item&quot;&gt;&lt;div class=&quot;m-q&quot;&gt;<span lang="hi-IN">س</span>: ${m.q}&lt;/div&gt;&lt;div class=&quot;m-wrong&quot;&gt;<span lang="hi-IN">الإجابة</span>: ${m.userAns} ❌&lt;/div&gt;&lt;div class=&quot;m-correct&quot;&gt;<span lang="hi-IN">الصحيح</span>: ${m.correctAns} ✔️&lt;/div&gt;&lt;div class=&quot;m-exp&quot;&gt;${m.exp}&lt;/div&gt;&lt;/div&gt;`; }); }
+        return html;
+    }
+
+    function backToResults() { playSound('click'); document.getElementById('quizReviewScreen').classList.add('hidden'); document.getElementById('quizResultScreen').classList.remove('hidden'); }
+    function resetQuizState() { playSound('click'); document.getElementById('quizResultScreen').classList.add('hidden'); document.getElementById('quizStartScreen').classList.remove('hidden'); }
+    function use5050() { playSound('click'); let correct = activeQuizQuestions[qIndex].answer; let btns = document.querySelectorAll('#quizOptionsContainer .opt-wrapper'); let w = []; btns.forEach((btn, i) =&gt; { if (i !== correct) w.push(i); }); w.sort(() =&gt; 0.5 - Math.random()).slice(0, 2).forEach(i =&gt; btns[i].style.display = 'none'); document.getElementById('btn5050').disabled = true; }
+    function addTime() { playSound('click'); if(quizMode === 'timeAttack') { quizTimeLeft += 10; updateQuizTimerUI(maxQuizAttack); } else { quizTimeLeft += 15; if(quizTimeLeft &gt; maxQuizNormal) quizTimeLeft = maxQuizNormal; updateQuizTimerUI(maxQuizNormal); } document.getElementById('btnTime').disabled = true; }
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
